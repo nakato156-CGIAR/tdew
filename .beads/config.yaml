@@ -111,4 +111,6 @@
 # - github.token    → use GITHUB_TOKEN env var instead
 
 sync:
-    # remote: "git+https://github.com/nakato156-CGIAR/tdew.git"
+    remote: "git+https://github.com/nakato156-CGIAR/tdew.git"
+
+# remote: "git+https://github.com/nakato156-CGIAR/tdew.git"
