@@ -1,0 +1,690 @@
+{
+  "server_commit": "fe63e921b4d2a5bdf89d23b731028b2707f11a30",
+  "files": [
+    {
+      "path": "reports/timesfm_benchmark/README.md",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/README.md",
+      "sha256": "c3ee811beb4311b3739ef0bb2b0d3d33e6da89c255d6179d000251a324e12af1",
+      "size": 42566,
+      "modified_utc": "2026-10-12T17:12:01.314391+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/TRACEABILITY.md",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/TRACEABILITY.md",
+      "sha256": "89594605e69223016fbbb2840617d13889ebc413911444a7f90e9f519dcbf11e",
+      "size": 27152,
+      "modified_utc": "2026-10-12T18:53:15.772414+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/INPUTS.sha256",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/INPUTS.sha256",
+      "sha256": "501ee4286e82f8ea30061a867a570e2747ba13ea016c3cfcbc118c973a1dc928",
+      "size": 9988,
+      "modified_utc": "2026-10-12T17:12:01.348391+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/coste_throughput.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/coste_throughput.csv",
+      "sha256": "e5bd1a645058db825c65d46336f00903de352a16369b8806b3ae7591496f8f8c",
+      "size": 3848,
+      "modified_utc": "2026-09-28T18:43:24.940930+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/limitaciones.md",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/limitaciones.md",
+      "sha256": "32492112cdfdcb67640e02e68ff16845f4a6ad283a505700ff11ad2ded1649a3",
+      "size": 13411,
+      "modified_utc": "2026-10-02T15:45:12.160084+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/cribado_limpio/leaderboard.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/leaderboard.csv",
+      "sha256": "9cf0b4d7cad811ce6b68b3ec79e10532df5d1878db33626c7b96cde03cd63493",
+      "size": 4272,
+      "modified_utc": "2026-10-02T15:49:27.907179+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/cribado_limpio/leaderboard.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/leaderboard.csv.provenance.json",
+      "sha256": "669c851ec24d6d82593536410bbb4eb07508be45eee54b670ed5214885be23e1",
+      "size": 1486,
+      "modified_utc": "2026-10-02T15:49:27.961179+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.12",
+        "climatology_role": null,
+        "climatology_used": false,
+        "dataset_hash": null,
+        "generated_at": "2026-10-02T15:49:27+00:00",
+        "git_commit": "31f6ed8a40aa5648ef8a01c4fe0dd717a2f4f5b5",
+        "inputs": [
+          "TMIN"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+        "mlflow_run_id": null,
+        "model_family": "statistical_baseline",
+        "model_id": "td_eq_tmin",
+        "notes": "backtest_root=/media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/backtest_clean; selección solo con años de entrenamiento, h {7,11,15,21,31,45}; cells=1092; panel_file son las 1106 celdas del cribado; se puntuan las 1092 comunes con backtest_clean (14 descartadas)",
+        "output_files": [
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/leaderboard.csv",
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/metrics_by_zone.csv",
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/sesgo_seleccion_ll4.csv"
+        ],
+        "panel_cell_count": 1092,
+        "panel_file": "reports/timesfm_benchmark/panels/cribado_estratificado.csv",
+        "panel_id": "cribado_1092_limpio",
+        "run_id": "611c03d3fc0548219bb74b5879c590b5",
+        "seeds": [],
+        "split_id": "ll4",
+        "target_type": "td_raw",
+        "test_period": [
+          "2013-01-01",
+          "2016-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "td_eq_tmin"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/cribado_limpio/sesgo_seleccion_ll4.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/sesgo_seleccion_ll4.csv",
+      "sha256": "812c11011452401d8826e262b9a2e4cf69e1dba105134f1b9766e0b06bb803c2",
+      "size": 361,
+      "modified_utc": "2026-10-02T15:49:27.906179+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/cribado_limpio/sesgo_seleccion_ll4.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/sesgo_seleccion_ll4.csv.provenance.json",
+      "sha256": "669c851ec24d6d82593536410bbb4eb07508be45eee54b670ed5214885be23e1",
+      "size": 1486,
+      "modified_utc": "2026-10-02T15:49:27.962179+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.12",
+        "climatology_role": null,
+        "climatology_used": false,
+        "dataset_hash": null,
+        "generated_at": "2026-10-02T15:49:27+00:00",
+        "git_commit": "31f6ed8a40aa5648ef8a01c4fe0dd717a2f4f5b5",
+        "inputs": [
+          "TMIN"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+        "mlflow_run_id": null,
+        "model_family": "statistical_baseline",
+        "model_id": "td_eq_tmin",
+        "notes": "backtest_root=/media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/backtest_clean; selección solo con años de entrenamiento, h {7,11,15,21,31,45}; cells=1092; panel_file son las 1106 celdas del cribado; se puntuan las 1092 comunes con backtest_clean (14 descartadas)",
+        "output_files": [
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/leaderboard.csv",
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/metrics_by_zone.csv",
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/cribado_limpio/sesgo_seleccion_ll4.csv"
+        ],
+        "panel_cell_count": 1092,
+        "panel_file": "reports/timesfm_benchmark/panels/cribado_estratificado.csv",
+        "panel_id": "cribado_1092_limpio",
+        "run_id": "611c03d3fc0548219bb74b5879c590b5",
+        "seeds": [],
+        "split_id": "ll4",
+        "target_type": "td_raw",
+        "test_period": [
+          "2013-01-01",
+          "2016-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "td_eq_tmin"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/nacional_limpio/metrics_all.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/metrics_all.csv",
+      "sha256": "c87da70bfbcb43ae44853667a7b8e828613c4f7e0078a60cf660c7e807a6355e",
+      "size": 1862,
+      "modified_utc": "2026-10-02T15:48:44.234829+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/nacional_limpio/metrics_all.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/metrics_all.csv.provenance.json",
+      "sha256": "5b4d851544640f532b54fee9cd70c9491dc08d463606b3310f64b542c47b74cf",
+      "size": 1356,
+      "modified_utc": "2026-10-02T15:48:44.260829+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.12",
+        "climatology_role": "target_anomaly_base",
+        "climatology_used": true,
+        "dataset_hash": null,
+        "generated_at": "2026-10-02T15:48:44+00:00",
+        "git_commit": "31f6ed8a40aa5648ef8a01c4fe0dd717a2f4f5b5",
+        "inputs": [
+          "TMIN_anom"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+        "mlflow_run_id": null,
+        "model_family": "timesfm-3.0",
+        "model_id": "google/timesfm-3.0-pytorch",
+        "notes": "backtest_root=/media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/backtest_clean; selección solo con años de entrenamiento, h {7,11,15,21,31,45}; cells=17027; cells_lost=0; cells_timesfm_dropped=14; published_from=/home/cvelasquez/tdew_timesfm/backtest_clean_timesfm/metrics_all.csv; source_run_id=52cb90c049964661abf1928e6f7e5e14",
+        "output_files": [
+          "reports/timesfm_benchmark/nacional_limpio/metrics_all.csv"
+        ],
+        "panel_cell_count": 17027,
+        "panel_file": "/home/cvelasquez/tdew_timesfm/preds_nacional",
+        "panel_id": "nacional_17027_limpio",
+        "run_id": "12ee5e730b81432b896afa50fe4fa6ad",
+        "seeds": [],
+        "split_id": "ll4",
+        "target_type": "td_anomaly",
+        "test_period": [
+          "2013-01-01",
+          "2016-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "tmin_anom_full"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/nacional_limpio/leaderboard.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/leaderboard.csv",
+      "sha256": "d3db2702230a3cee727e4a8f1e97b01002b3c6259037e907aeca93eb804ee764",
+      "size": 3016,
+      "modified_utc": "2026-10-02T15:48:13.351580+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/nacional_limpio/leaderboard.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/leaderboard.csv.provenance.json",
+      "sha256": "eb5f3fd4d119ff013a4c46f1e7a1194089bd93f4b1fef1cd01c24285ae9c8ad6",
+      "size": 1277,
+      "modified_utc": "2026-10-02T15:48:13.393580+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.12",
+        "climatology_role": null,
+        "climatology_used": false,
+        "dataset_hash": null,
+        "generated_at": "2026-10-02T15:48:13+00:00",
+        "git_commit": "31f6ed8a40aa5648ef8a01c4fe0dd717a2f4f5b5",
+        "inputs": [
+          "TMIN"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+        "mlflow_run_id": null,
+        "model_family": "statistical_baseline",
+        "model_id": "td_eq_tmin",
+        "notes": "backtest_root=/media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/backtest_clean; selección solo con años de entrenamiento, h {7,11,15,21,31,45}; cells=17027",
+        "output_files": [
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/leaderboard.csv",
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/metrics_by_zone.csv"
+        ],
+        "panel_cell_count": 17027,
+        "panel_file": "reports/timesfm_benchmark/panels/nacional_17027.csv",
+        "panel_id": "nacional_17027_limpio",
+        "run_id": "037166f7a3b349ed9f11ae803fcb244d",
+        "seeds": [],
+        "split_id": "ll4",
+        "target_type": "td_raw",
+        "test_period": [
+          "2013-01-01",
+          "2016-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "td_eq_tmin"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/nacional_limpio/effect_sizes_all.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/effect_sizes_all.csv",
+      "sha256": "c29922667714feba344b89c58b4726c861d05c57d5526f7b34842925fa93fcd3",
+      "size": 2986,
+      "modified_utc": "2026-10-02T15:48:44.293830+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/nacional_limpio/effect_sizes_all.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/effect_sizes_all.csv.provenance.json",
+      "sha256": "a124065f7bf234c30be86eaafa6d36461c335837d021f53ac011cb96d5b4289f",
+      "size": 1344,
+      "modified_utc": "2026-10-02T15:48:44.298830+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.12",
+        "climatology_role": "target_anomaly_base",
+        "climatology_used": true,
+        "dataset_hash": null,
+        "generated_at": "2026-10-02T15:48:44+00:00",
+        "git_commit": "31f6ed8a40aa5648ef8a01c4fe0dd717a2f4f5b5",
+        "inputs": [
+          "TMIN_anom"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+        "mlflow_run_id": null,
+        "model_family": "timesfm-3.0",
+        "model_id": "google/timesfm-3.0-pytorch",
+        "notes": "backtest_root=/home/cvelasquez/tdew_timesfm/backtest_clean_timesfm; cells=17027; n_boot=1000; n_perm=5000; seed=0; backtest_root deriva de tuning/backtest_clean (merge con TimesFM tmin_anom_full); published_from=/home/cvelasquez/tdew_timesfm/backtest_clean_timesfm/effect_sizes_all.csv; source_run_id=073e9c35d9cb4b239e92a493eda40d9b",
+        "output_files": [
+          "reports/timesfm_benchmark/nacional_limpio/effect_sizes_all.csv"
+        ],
+        "panel_cell_count": 17027,
+        "panel_file": "reports/timesfm_benchmark/panels/nacional_17027.csv",
+        "panel_id": "nacional_17027_limpio",
+        "run_id": "e580a44fb526482793c4fd035bfe0428",
+        "seeds": [],
+        "split_id": "ll4",
+        "target_type": "td_anomaly",
+        "test_period": [
+          "2013-01-01",
+          "2016-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "tmin_anom_full"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/nacional_limpio/tiers_texto_limpio.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/tiers_texto_limpio.csv",
+      "sha256": "45454d1eb182b5f599597bdf70b004e425aa4c2695430bd11f82893252ff575f",
+      "size": 1654,
+      "modified_utc": "2026-10-02T18:57:34.531560+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/nacional_limpio/tiers_texto_limpio.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/tiers_texto_limpio.csv.provenance.json",
+      "sha256": "1496f27c198cf33eea3b442894fe9c7971205042447ba96dcb2aa15d6a86d14b",
+      "size": 1681,
+      "modified_utc": "2026-10-02T18:57:34.531560+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-0bt",
+        "climatology_role": "target_anomaly_base",
+        "climatology_used": true,
+        "dataset_hash": null,
+        "generated_at": "2026-10-02T18:51:00+00:00",
+        "git_commit": "4895735d3adcb15aac6af78d188854758fa219f1",
+        "inputs": [
+          "TMIN_anom"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+        "mlflow_run_id": "de7dd675dbaa48e9b13727759f7c2f98",
+        "model_family": "timesfm-3.0",
+        "model_id": "google/timesfm-3.0-pytorch",
+        "notes": "merged_root=/home/cvelasquez/tdew_timesfm/backtest_clean_timesfm (columnas de referencia del run limpio incluidas en el merge); selección solo con años de entrenamiento; cells=17027; predicciones float32 agregadas en float64; mes por FECHA, sesgo pooled; E5/E8 solo cómputo sobre predicciones existentes",
+        "output_files": [
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/tiers_limpio.csv",
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/sesgo_mensual_limpio.csv",
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/sesgo_mes_tier_limpio.csv",
+          "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/nacional_limpio/tiers_texto_limpio.csv"
+        ],
+        "panel_cell_count": 17027,
+        "panel_file": "reports/timesfm_benchmark/panels/nacional_17027.csv",
+        "panel_id": "nacional_17027_limpio",
+        "run_id": "4c1600323daf438e88017fe5d1b8c5b6",
+        "seeds": [],
+        "split_id": "ll4",
+        "target_type": "td_anomaly",
+        "test_period": [
+          "2013-01-01",
+          "2016-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "tmin_anom_full"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv",
+      "sha256": "0ea2f02ed3f6f388d39022a00d0e324b399175d050e5611347753e40f40b7d51",
+      "size": 109,
+      "modified_utc": "2026-10-12T18:33:27.001790+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv.provenance.json",
+      "sha256": "aadbb51d0e94548ce978546d34c98d5947891940cd1ec63193186b83037dfb83",
+      "size": 2222,
+      "modified_utc": "2026-10-12T18:33:41.839886+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.14.2",
+        "climatology_role": "target_anomaly_base",
+        "climatology_used": true,
+        "dataset_hash": null,
+        "generated_at": "2026-10-12T18:33:41+00:00",
+        "git_commit": "afa517fcaf3cc5f04b7876243106dd5c24671988",
+        "inputs": [
+          "TMIN_anom"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_real_2017_2020.yaml",
+        "mlflow_run_id": "1624b52d4a41465daa40c6b56f43c41b",
+        "model_family": "timesfm-3.0",
+        "model_id": "google/timesfm-3.0-pytorch",
+        "notes": "Acuerdo TimesFM - Palacios (diferencia = TimesFM - Palacios), sin verdad observada: sesgo, RMSE, MAE y r entre productos, no error. TimesFM leido de /home/cvelasquez/tdew_timesfm/preds_real, Palacios de /media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/predictions_2017_2020. Pesos de TimesFM de uso no comercial.",
+        "output_files": [
+          "reports/timesfm_benchmark/real_limpio/product_figures_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/reproduction_palacios_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_year_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_month_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_zone_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_tier_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_site_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_horizon_day_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/anomaly_series_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/drift_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tmin_coherence_limpio.csv",
+          "/home/cvelasquez/tdew_timesfm/agg_real/agreement_by_cell_limpio.csv"
+        ],
+        "panel_cell_count": 2178827,
+        "panel_file": null,
+        "panel_id": "real_2178827_td",
+        "run_id": "4d9bb3e7a9924fe59c2e5763d6ac438b",
+        "seeds": [],
+        "split_id": "real_2017_2020",
+        "target_type": "td_anomaly",
+        "test_period": [
+          "2017-01-01",
+          "2020-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "tmin_anom_full"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/real_limpio/agreement_by_tier_limpio.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/real_limpio/agreement_by_tier_limpio.csv",
+      "sha256": "12c70b28e643e29fa86de79d3f9d9c7e98e810529ac7c4812293ae032f33a361",
+      "size": 511,
+      "modified_utc": "2026-10-12T18:33:27.004790+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/real_limpio/agreement_by_tier_limpio.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/real_limpio/agreement_by_tier_limpio.csv.provenance.json",
+      "sha256": "aadbb51d0e94548ce978546d34c98d5947891940cd1ec63193186b83037dfb83",
+      "size": 2222,
+      "modified_utc": "2026-10-12T18:33:41.840886+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.14.2",
+        "climatology_role": "target_anomaly_base",
+        "climatology_used": true,
+        "dataset_hash": null,
+        "generated_at": "2026-10-12T18:33:41+00:00",
+        "git_commit": "afa517fcaf3cc5f04b7876243106dd5c24671988",
+        "inputs": [
+          "TMIN_anom"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_real_2017_2020.yaml",
+        "mlflow_run_id": "1624b52d4a41465daa40c6b56f43c41b",
+        "model_family": "timesfm-3.0",
+        "model_id": "google/timesfm-3.0-pytorch",
+        "notes": "Acuerdo TimesFM - Palacios (diferencia = TimesFM - Palacios), sin verdad observada: sesgo, RMSE, MAE y r entre productos, no error. TimesFM leido de /home/cvelasquez/tdew_timesfm/preds_real, Palacios de /media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/predictions_2017_2020. Pesos de TimesFM de uso no comercial.",
+        "output_files": [
+          "reports/timesfm_benchmark/real_limpio/product_figures_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/reproduction_palacios_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_year_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_month_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_zone_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_tier_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_site_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/agreement_by_horizon_day_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/anomaly_series_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/drift_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tmin_coherence_limpio.csv",
+          "/home/cvelasquez/tdew_timesfm/agg_real/agreement_by_cell_limpio.csv"
+        ],
+        "panel_cell_count": 2178827,
+        "panel_file": null,
+        "panel_id": "real_2178827_td",
+        "run_id": "4d9bb3e7a9924fe59c2e5763d6ac438b",
+        "seeds": [],
+        "split_id": "real_2017_2020",
+        "target_type": "td_anomaly",
+        "test_period": [
+          "2017-01-01",
+          "2020-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "tmin_anom_full"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv",
+      "sha256": "39599d3a90eb1fd52b5f0cf55c7da571f6483d3bab1b0f18f5e2f7102cad102e",
+      "size": 311,
+      "modified_utc": "2026-10-12T18:49:55.545794+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv.provenance.json",
+      "sha256": "fcb825237a770860265224f5567ba0b662204546baf16bc7ba9d2a17b6b968c7",
+      "size": 1868,
+      "modified_utc": "2026-10-12T18:50:10.865921+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.14.2",
+        "climatology_role": "target_anomaly_base",
+        "climatology_used": true,
+        "dataset_hash": null,
+        "generated_at": "2026-10-12T18:50:04+00:00",
+        "git_commit": "afa517fcaf3cc5f04b7876243106dd5c24671988",
+        "inputs": [
+          "TMIN_anom"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_real_2017_2020.yaml",
+        "mlflow_run_id": "47d1b4c6254442d7b4b34853d57b87a9",
+        "model_family": "timesfm-3.0",
+        "model_id": "google/timesfm-3.0-pytorch",
+        "notes": "Cola calida (Td > 35 C) de TimesFM y de Palacios, analogo a sec-results-tail del paper. Sin verdad observada: es coincidencia entre productos y un criterio fisico, no error. TimesFM leido de /home/cvelasquez/tdew_timesfm/preds_real, Palacios de /media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/predictions_2017_2020. Pesos de TimesFM de uso no comercial.",
+        "output_files": [
+          "reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_by_zone_class_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_by_month_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_by_year_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_joint_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_survival_limpio.csv",
+          "/home/cvelasquez/tdew_timesfm/agg_real/tail_by_cell_limpio.csv"
+        ],
+        "panel_cell_count": 2178827,
+        "panel_file": null,
+        "panel_id": "real_2178827_td",
+        "run_id": "b9050c04455446a09e9121551443a5ca",
+        "seeds": [],
+        "split_id": "real_2017_2020",
+        "target_type": "td_anomaly",
+        "test_period": [
+          "2017-01-01",
+          "2020-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "tmin_anom_full"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv",
+      "sha256": "419f941326dd227d3ea507e1c727ea084b647111b0bcc123fdb9530f24e0662c",
+      "size": 919,
+      "modified_utc": "2026-10-12T18:49:59.550827+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv.provenance.json",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv.provenance.json",
+      "sha256": "fcb825237a770860265224f5567ba0b662204546baf16bc7ba9d2a17b6b968c7",
+      "size": 1868,
+      "modified_utc": "2026-10-12T18:50:10.865921+00:00",
+      "transfer": "descarga SSH de archivo pequeño",
+      "experimental_provenance": {
+        "autoregressive": false,
+        "bead_id": "tdew-214.14.2",
+        "climatology_role": "target_anomaly_base",
+        "climatology_used": true,
+        "dataset_hash": null,
+        "generated_at": "2026-10-12T18:50:04+00:00",
+        "git_commit": "afa517fcaf3cc5f04b7876243106dd5c24671988",
+        "inputs": [
+          "TMIN_anom"
+        ],
+        "manifest_ref": "docs/protocol/timesfm_manifest_addendum_real_2017_2020.yaml",
+        "mlflow_run_id": "47d1b4c6254442d7b4b34853d57b87a9",
+        "model_family": "timesfm-3.0",
+        "model_id": "google/timesfm-3.0-pytorch",
+        "notes": "Cola calida (Td > 35 C) de TimesFM y de Palacios, analogo a sec-results-tail del paper. Sin verdad observada: es coincidencia entre productos y un criterio fisico, no error. TimesFM leido de /home/cvelasquez/tdew_timesfm/preds_real, Palacios de /media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/predictions_2017_2020. Pesos de TimesFM de uso no comercial.",
+        "output_files": [
+          "reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_by_zone_class_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_by_month_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_by_year_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_joint_limpio.csv",
+          "reports/timesfm_benchmark/real_limpio/tail_survival_limpio.csv",
+          "/home/cvelasquez/tdew_timesfm/agg_real/tail_by_cell_limpio.csv"
+        ],
+        "panel_cell_count": 2178827,
+        "panel_file": null,
+        "panel_id": "real_2178827_td",
+        "run_id": "b9050c04455446a09e9121551443a5ca",
+        "seeds": [],
+        "split_id": "real_2017_2020",
+        "target_type": "td_anomaly",
+        "test_period": [
+          "2017-01-01",
+          "2020-12-31"
+        ],
+        "trained": false,
+        "training_period": null,
+        "validation_period": null,
+        "variant_label": "tmin_anom_full"
+      }
+    },
+    {
+      "path": "reports/timesfm_benchmark/panels/nacional_17027.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/panels/nacional_17027.csv",
+      "sha256": "d4a2891b9f8f212912391209cd4877b94ca59eccff6e8f7964cc5b8a322b5939",
+      "size": 170180,
+      "modified_utc": "2026-10-02T15:45:12.164084+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/timesfm_benchmark/panels/cribado_estratificado.csv",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/timesfm_benchmark/panels/cribado_estratificado.csv",
+      "sha256": "70e000bbba5ca5b30cb2d472dc82146d730874f4444df977605d2eb92a3e2044",
+      "size": 11668,
+      "modified_utc": "2026-09-28T18:43:24.950930+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "docs/protocol/timesfm_manifest.yaml",
+      "original_path": "/home/cvelasquez/Code/tdew/docs/protocol/timesfm_manifest.yaml",
+      "sha256": "07ed49c30bdea3de68c597aa04ac22a3d6485631a2b2e564ee0ae98ce711b284",
+      "size": 7763,
+      "modified_utc": "2026-09-28T18:43:24.912930+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+      "original_path": "/home/cvelasquez/Code/tdew/docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+      "sha256": "36818a64a66222dc5c127a55307f9ba459ef128a2b125a4bb2a97227d0df3674",
+      "size": 1961,
+      "modified_utc": "2026-10-02T18:57:34.528560+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "docs/protocol/timesfm_manifest_addendum_2026-10-12.yaml",
+      "original_path": "/home/cvelasquez/Code/tdew/docs/protocol/timesfm_manifest_addendum_2026-10-12.yaml",
+      "sha256": "9d98a4e069e6b05f3c2633431b2c392bb7bffe4caa0e3d77ce4f2510ea25983e",
+      "size": 3567,
+      "modified_utc": "2026-10-12T17:11:52.540340+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "docs/protocol/timesfm_manifest_addendum_real_2017_2020.yaml",
+      "original_path": "/home/cvelasquez/Code/tdew/docs/protocol/timesfm_manifest_addendum_real_2017_2020.yaml",
+      "sha256": "0a479fa22484050e1027249b5312ade3772f7247ca83a580e3d54eca96490909",
+      "size": 2025,
+      "modified_utc": "2026-10-02T20:17:53.749895+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/paper/paper.qmd",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/paper/paper.qmd",
+      "sha256": "32ca099665c2f13aa1d5314c38e25504071772ad9940489f97b61a9f1ba80152",
+      "size": 58262,
+      "modified_utc": "2026-09-28T18:43:24.935930+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "reports/paper/references.bib",
+      "original_path": "/home/cvelasquez/Code/tdew/reports/paper/references.bib",
+      "sha256": "285deecc8eb594e07f23a77ee6670b993c7bfa38ec8225094f96ac8bad435e21",
+      "size": 13009,
+      "modified_utc": "2026-09-28T18:43:24.935930+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "experiments/timesfm/variants.py",
+      "original_path": "/home/cvelasquez/Code/tdew/experiments/timesfm/variants.py",
+      "sha256": "f73f5b35e5a619bf4b269f170df378c44bbd7fd4eab604e2ce7e13bcf5c93df7",
+      "size": 5530,
+      "modified_utc": "2026-10-12T16:31:00.785345+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    },
+    {
+      "path": "experiments/timesfm/probabilistic.py",
+      "original_path": "/home/cvelasquez/Code/tdew/experiments/timesfm/probabilistic.py",
+      "sha256": "44309ebb83dc32cfc9b067c20e2ffdac5b066792e0294a34f3432f87127028b7",
+      "size": 3973,
+      "modified_utc": "2026-09-28T18:43:24.915930+00:00",
+      "transfer": "descarga SSH de archivo pequeño"
+    }
+  ],
+  "retrieved_utc": "2026-10-13T20:53:23.324221+00:00",
+  "host": "172.25.14.45",
+  "local_references": [
+    {
+      "path": "reference\\3. PPT_llauca_pisco_2025.pptx",
+      "sha256": "0d825266c345a22fce7aa120eaee6116ec9ebda63be62130fe813eaab0101a39",
+      "text_extraction": "evidence/llauca_text.json"
+    }
+  ]
+}

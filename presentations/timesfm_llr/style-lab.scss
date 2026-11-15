@@ -1,0 +1,171 @@
+/*-- scss:defaults --*/
+$font-family-sans-serif: "Segoe UI", Arial, sans-serif;
+$presentation-font-size-root: 30px;
+
+/*-- scss:rules --*/
+.reveal section.lab-slide {
+  --lab-bg: #fafbfc;
+  --lab-text: #172b4d;
+  --lab-timesfm: #0072b2;
+  --lab-llr: #b45309;
+  --lab-muted: #4b5563;
+  --lab-grid: #d1d5db;
+  --lab-surface: #fff;
+  box-sizing: border-box;
+  width: 1280px;
+  height: 720px;
+  padding: 40px 64px;
+  top: 0 !important;
+  color: var(--lab-text);
+  text-align: left;
+  background: var(--lab-bg);
+}
+
+.reveal .lab-slide.palette-ocean {
+  --lab-bg: #f7fbfa;
+  --lab-text: #153e46;
+  --lab-timesfm: #007f7a;
+  --lab-llr: #b64a2b;
+}
+.reveal .lab-slide.palette-andes {
+  --lab-bg: #fafaf6;
+  --lab-text: #23382c;
+  --lab-timesfm: #287547;
+  --lab-llr: #7952a3;
+}
+.reveal .lab-slide.palette-garnet {
+  --lab-bg: #fffaf8;
+  --lab-text: #34262b;
+  --lab-timesfm: #9e1b34;
+  --lab-llr: #246b8e;
+}
+.reveal .lab-slide.palette-night {
+  --lab-bg: #111827;
+  --lab-text: #f3f4f6;
+  --lab-timesfm: #56b4e9;
+  --lab-llr: #f0c75e;
+  --lab-muted: #cbd5e1;
+  --lab-grid: #475569;
+  --lab-surface: #1f2937;
+}
+
+.reveal .lab-slide h2 {
+  color: var(--lab-text);
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 32px 0 0;
+}
+.reveal .lab-slide h3 {
+  color: var(--lab-text);
+  font-size: 30px;
+  font-weight: 600;
+  margin: 0 0 24px;
+}
+.reveal .lab-slide p {
+  margin: 0 0 20px;
+  font-size: 30px;
+  line-height: 1.25;
+}
+.reveal .lab-slide .lab-label {
+  position: absolute;
+  top: 40px;
+  left: 64px;
+  color: var(--lab-muted);
+  font-size: 20px;
+  line-height: 1.1;
+}
+.reveal .lab-slide .lab-body {
+  position: absolute;
+  top: 144px;
+  left: 64px;
+  right: 64px;
+  height: 476px;
+}
+.reveal .lab-slide .lab-source {
+  position: absolute;
+  bottom: 36px;
+  left: 64px;
+  right: 128px;
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--lab-muted);
+}
+.reveal .lab-slide .lab-grid {
+  display: grid;
+  gap: 32px;
+  align-items: start;
+}
+.reveal .lab-slide .cover-grid { grid-template-columns: 60fr 40fr; align-items: center; }
+.reveal .lab-slide .method-grid { grid-template-columns: 1fr 1fr; }
+.reveal .lab-slide .result-grid { grid-template-columns: 72fr 28fr; }
+.reveal .lab-slide .cover-copy h3 { font-size: 54px; line-height: 1.12; margin-bottom: 28px; }
+.reveal .lab-slide .cover-copy .subtitle { font-size: 30px; }
+.reveal .lab-slide .minor { font-size: 26px; color: var(--lab-muted); }
+.reveal .lab-slide .method-column { padding-top: 16px; }
+.reveal .lab-slide .method-grid { row-gap: 24px; }
+.reveal .lab-slide .method-column h3 { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.reveal .lab-slide .method-column dl { margin: 0; }
+.reveal .lab-slide .method-column dt { margin-top: 12px; font-size: 24px; color: var(--lab-muted); }
+.reveal .lab-slide .method-column dd { margin: 8px 0 0; font-size: 30px; line-height: 1.25; }
+.reveal .lab-slide .common-condition {
+  grid-column: 1 / -1;
+  padding-top: 16px;
+  border-top: 1px solid var(--lab-grid);
+  font-size: 26px;
+}
+.reveal .lab-slide .result-copy { padding-top: 48px; }
+.reveal .lab-slide .result-copy p { font-size: 26px; margin-bottom: 28px; }
+.reveal .lab-slide svg { display: block; width: 100%; height: auto; margin: 0; }
+.reveal .lab-slide svg text { fill: var(--lab-text); font: 24px "Segoe UI", Arial, sans-serif; }
+.reveal .lab-slide svg .grid-line { stroke: var(--lab-grid); stroke-width: 1; }
+.reveal .lab-slide svg .axis { stroke: var(--lab-muted); stroke-width: 2; }
+.reveal .lab-slide svg .timesfm { stroke: var(--lab-timesfm); fill: none; stroke-width: 4; }
+.reveal .lab-slide svg .llr { stroke: var(--lab-llr); fill: none; stroke-width: 4; stroke-dasharray: 10 7; }
+.reveal .lab-slide svg .observed { stroke: var(--lab-muted); fill: none; stroke-width: 3; }
+.reveal .lab-slide svg .timesfm-marker { fill: var(--lab-timesfm); }
+.reveal .lab-slide svg .llr-marker { fill: var(--lab-llr); }
+.reveal .lab-slide .identity-line { display: inline-block; width: 52px; border-top: 4px solid var(--lab-timesfm); position: relative; }
+.reveal .lab-slide .identity-line::after { content: ""; position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--lab-timesfm); top: -8px; left: 20px; }
+.reveal .lab-slide .identity-line.llr-line { border-top: 4px dashed var(--lab-llr); }
+.reveal .lab-slide .identity-line.llr-line::after { background: var(--lab-llr); border-radius: 0; }
+.reveal .lab-slide .palette-rows { display: grid; gap: 12px; margin-top: 24px; }
+.reveal .lab-slide .palette-row { display: grid; grid-template-columns: 200px repeat(4, 1fr); gap: 12px; align-items: center; }
+.reveal .lab-slide .palette-row strong { font-size: 26px; font-weight: 600; }
+.reveal .lab-slide .swatch { height: 60px; padding: 8px 12px; box-sizing: border-box; font-size: 20px; line-height: 1.1; border: 1px solid #4b5563; }
+.reveal .lab-slide .evaluation-grid { grid-template-columns: 1fr 1fr; }
+.reveal .lab-slide .evaluation-grid li { font-size: 26px; margin-bottom: 16px; line-height: 1.25; }
+.reveal .lab-slide .evaluation-grid ul { margin: 0 0 24px 24px; }
+.reveal .lab-slide .evaluation-grid p { font-size: 26px; }
+
+/* Reveal places its slide counter outside the slide itself. */
+body:has(.lab-slide.present) .reveal .slide-number {
+  background: transparent;
+  color: #4b5563;
+  font: 20px "Segoe UI", Arial, sans-serif;
+  bottom: 36px;
+  right: 36px;
+}
+body:has(.palette-night.present) .reveal .slide-number { color: #cbd5e1; }
+body:has(.palette-night.present) .reveal .controls { color: #56b4e9; }
+
+/* Additional palettes proposed by Claude from both supplied PDFs. */
+.reveal .lab-slide.palette-volcanica {
+  --lab-bg: #19140f;
+  --lab-text: #f5efe6;
+  --lab-timesfm: #4fb3bf;
+  --lab-llr: #ff8f66;
+  --lab-muted: #c9bba8;
+  --lab-grid: #3a322b;
+  --lab-surface: #241d17;
+}
+.reveal .lab-slide.palette-orquidea {
+  --lab-bg: #faf7f2;
+  --lab-text: #2b2730;
+  --lab-timesfm: #9c2b6e;
+  --lab-llr: #1c6e5d;
+  --lab-muted: #5b5560;
+  --lab-grid: #dad3c8;
+  --lab-surface: #fffdfa;
+}
+body:has(.palette-volcanica.present) .reveal .slide-number { color: #c9bba8; }

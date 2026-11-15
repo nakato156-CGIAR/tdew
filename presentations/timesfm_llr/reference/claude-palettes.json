@@ -1,0 +1,75 @@
+{
+  "palettes": [
+    {
+      "id": "volcanica",
+      "name": "Volcánica",
+      "background": "#19140F",
+      "text": "#F5EFE6",
+      "timesfm": "#4FB3BF",
+      "llr": "#FF8F66",
+      "muted": "#C9BBA8",
+      "grid": "#3A322B",
+      "surface": "#241D17",
+      "rationale": "Se propone un fondo oscuro cálido con turquesa para TimesFM y coral para LLR. Se conserva la identificación mediante trazo y marcador según los ejemplos de discriminación y redundancia del MIT. Se considera la distinción de Schloss y Palmer entre preferencia por el conjunto, armonía y preferencia por una figura sobre su fondo. El fondo y los matices son decisiones propias para añadir una alternativa a Nocturna; no se supone que el contraste de matiz garantice armonía, preferencia estética o identificación bajo cualquier condición de visión cromática.",
+      "mit_pdf_pages": [
+        8,
+        11,
+        26,
+        38,
+        42
+      ],
+      "schloss_pdf_pages": [
+        5,
+        7,
+        14,
+        17
+      ],
+      "claude_rationale": "Se construye un fondo oscuro cálido (no azulado como Nocturna) para diferenciarlo de las cinco paletas existentes y se asigna a TimesFM un azul-verdoso frío y a LLR un coral cálido, maximizando el contraste de matiz y de tibieza entre ambas series. La decisión sigue el hallazgo del Experimento 4 de Schloss y Palmer (pp. 564-567), donde la preferencia por un color figural aumenta cuando su matiz contrasta con el del fondo; no se interpreta esto como que el par resulte más armonioso o preferido como conjunto, ya que los Experimentos 1 y 2 del mismo artículo (pp. 555-560) muestran que la armonía y la preferencia del par como totalidad dependen de la similitud de matiz, no de su contraste. Por eso el fondo se mantiene neutro y oscuro, de modo que la comparación relevante ocurre entre cada serie y el fondo, no entre las dos series entre sí. El uso de un matiz frío contra uno cálido también responde a la necesidad de discriminabilidad señalada en el material del MIT (pp. 8-11, ejercicio 'Which is brighter?', y p. 26, ejemplo de 'pop-out' con un círculo rojo entre azules): dos series que solo difirieran en lightness o en matices cercanos serían difíciles de distinguir al proyectar. El color se mantiene redundante con el trazo continuo/discontinuo y el marcador círculo/cuadrado definidos en DESIGN.md, siguiendo la recomendación de las páginas 38-42 sobre ganancia por redundancia frente a interferencia de filtrado.",
+      "schloss_print_pages": [
+        555,
+        557,
+        564,
+        567
+      ],
+      "reference_note": "Se convirtieron las páginas impresas del artículo, citadas por Claude, a páginas del PDF; se revisó la redacción para separar decisiones de diseño de resultados empíricos."
+    },
+    {
+      "id": "orquidea",
+      "name": "Orquídea",
+      "background": "#FAF7F2",
+      "text": "#2B2730",
+      "timesfm": "#9C2B6E",
+      "llr": "#1C6E5D",
+      "muted": "#5B5560",
+      "grid": "#DAD3C8",
+      "surface": "#FFFDFA",
+      "rationale": "Se propone un fondo claro cálido con magenta oscuro para TimesFM y verde azulado para LLR. Se utilizan posición y longitud para cantidades, y color, trazo y marcador para identidad, conforme al material MIT. Se considera el contraste de luminosidad entre figura y fondo estudiado por Schloss y Palmer, manteniendo separadas la preferencia estética y la armonía. La legibilidad se comprueba con las razones de contraste; la elección de estos matices no constituye un resultado del artículo ni una prueba de accesibilidad cromática de esta paleta.",
+      "mit_pdf_pages": [
+        8,
+        11,
+        15,
+        16,
+        19,
+        38
+      ],
+      "schloss_pdf_pages": [
+        1,
+        6,
+        19
+      ],
+      "claude_rationale": "Se propone un fondo claro distinto en tono de los cuatro fondos claros existentes (un blanco cálido ligeramente rosado) y un par de colores de modelo no utilizado en las otras cinco paletas: un magenta oscuro para TimesFM y un verde azulado profundo para LLR. Ambos colores comparten un nivel de oscuridad similar, pero difieren en matiz de forma marcada, lo que facilita la identificación de cada serie en proyección según el criterio de discriminabilidad del material del MIT (pp. 8-11) y evita la codificación por tamaño de círculo que esas mismas páginas señalan como poco confiable para lectura de magnitud. Respecto de Schloss y Palmer, la combinación se aparta deliberadamente de la pauta de preferencia y armonía de pares (pp. 553-556), que favorece matices similares; se prioriza en su lugar la discriminabilidad categórica entre dos series que deben leerse por separado, no la armonía del par como conjunto, una distinción que el propio artículo exige mantener (pp. 551-553). Al mismo tiempo, se conserva algo del hallazgo de contraste de luminosidad entre figura y fondo que sostiene la preferencia por pares (p. 556, Fig. 4): el magenta y el verde se calibraron para alcanzar un contraste de texto y de color suficiente sobre el fondo claro sin acercarse a la isoluminancia, lo que el artículo discute como fuente de percepción incómoda (p. 569). No se afirma que esta paleta resulte más agradable o armoniosa que las demás; se afirma únicamente que los dos colores de modelo se distinguen con holgura entre sí y respecto del fondo.",
+      "schloss_print_pages": [
+        551,
+        556,
+        569
+      ],
+      "reference_note": "Se convirtieron las páginas impresas del artículo, citadas por Claude, a páginas del PDF; se revisó la redacción para separar decisiones de diseño de resultados empíricos."
+    }
+  ],
+  "sources_reviewed": "Se leyó el texto completo de ambos PDF, provisto íntegramente en el mensaje del usuario, incluidas sus páginas de referencias. Para el PDF del MIT, cuyas diapositivas en su mayoría no contienen texto extraíble (ejemplos visuales de discriminación de brillo, pop-out, redundancia/interferencia de forma y lightness, manejo de valores extremos y proporción de aspecto), se revisaron además las cuatro hojas de contacto proporcionadas (16 páginas cada una, 62 páginas en total), lo que permitió confirmar el contenido gráfico de las páginas 8-19, 26, 29-44 y 47-60. No se pudo verificar la paleta de color exacta de las imágenes originales del MIT más allá de lo visible en la captura de las hojas de contacto a resolución reducida; las justificaciones citan el concepto ilustrado en cada página, no colores específicos tomados de esas diapositivas.",
+  "proposed_by": "Claude Code",
+  "models": [
+    "claude-haiku-4-5-20251001",
+    "claude-sonnet-5"
+  ]
+}

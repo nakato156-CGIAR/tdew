@@ -1,0 +1,485 @@
+---
+pagetitle: "Reconstrucción de Td: de la comparación a la elección"
+format:
+  revealjs:
+    theme: [white, theme.scss]
+    html-math-method: plain
+    auto-stretch: false
+    slide-level: 2
+---
+
+## Reconstrucción de Td: de la comparación a la elección {.cover}
+
+<div class="content"><p class="eyebrow">RECONSTRUCCIÓN DIARIA · 2017–2020</p><p class="lead">Se evalúan alternativas para completar el registro diario de punto de rocío.</p><div class="cover-rule"></div></div>
+
+<div class="source">Proyecto TDEW · evidencia revisada el 13 de octubre de 2026</div>
+
+::: {.notes}
+Se presenta una comparación de métodos para completar el registro diario de temperatura de punto de rocío, abreviada como Td, durante 2017–2020. La pregunta es qué método permite reconstruir ese periodo y con qué límites se pueden utilizar sus resultados.
+
+La exposición sigue el problema de datos, los métodos y la evaluación histórica. Después se revisa el producto de 2017–2020, especialmente sus valores extremos y su costo de cálculo. Desde el inicio conviene distinguir dos situaciones: en el periodo histórico se conoce una referencia para medir error; en los cuatro años por completar solo se pueden comparar las reconstrucciones entre sí.
+
+Se pasa primero a explicar qué representa Td y para qué se necesita.
+
+Fuente: `evidence/reports/paper/paper.qmd`, introducción; `evidence/docs/protocol/timesfm_manifest.yaml`.
+
+24 diapositivas · 23–28 minutos
+:::
+
+## La información de humedad se necesita para aplicaciones hidrológicas y agrícolas {.standard}
+
+<div class="content"><div class="pair "><div><p>Se utiliza la temperatura de punto de rocío <strong>Td</strong> para representar la humedad del aire.</p><p>Se requiere en evapotranspiración, riesgo de enfermedades y modelos de cultivo.</p></div><div><img class="map" src="figures/llauca_climate.png" alt="Mapa climático nacional reproducido de Llauca, diapositiva 2; imagen de contexto, sin escala de resultados."></div></div></div>
+
+<div class="source">Llauca (2025), diap. 2, 4 y 6 · Palacios y Juarez, introducción</div>
+
+::: {.notes}
+La temperatura de punto de rocío es la temperatura a la que tendría que enfriarse el aire para alcanzar la saturación, manteniendo su contenido de vapor. Se expresa en grados Celsius y permite representar la humedad: un punto de rocío más alto indica mayor cantidad de vapor de agua.
+
+Tmin significa temperatura mínima diaria del aire. Td y Tmin son variables relacionadas, pero no equivalentes. La relación cambia con el clima y la época del año; por eso no basta con asumir que siempre tienen el mismo valor.
+
+La información de humedad se utiliza en el cálculo de evapotranspiración —la pérdida de agua por evaporación y por las plantas— y en aplicaciones agrícolas que dependen de las condiciones de humedad. El mapa muestra la diversidad climática del Perú como contexto; sus colores no representan errores ni resultados de los modelos. Esa diversidad motiva evaluar relaciones locales.
+
+Fuente: `reference/3. PPT_llauca_pisco_2025.pptx`, diapositivas 2, 4 y 6; `evidence/reports/paper/paper.qmd`, introducción.
+
+PISCO proporciona campos grillados sobre costa, Andes y Amazonía.
+:::
+
+## El registro de Td termina en 2016 y Tmin continúa hasta 2020 {.standard}
+
+<div class="content"><div class="timeline"><div class="years"><span>1981</span><span>2016</span><span>2020</span></div><div class="track"><b>Td · PISCO v1.1</b><span class="observed">Registro disponible</span><span class="gap">Hueco de 4 años</span></div><div class="track"><b>Tmin · PISCO v1.2</b><span class="observed full">Registro disponible hasta 2020</span></div></div></div>
+
+<div class="source">Palacios y Juarez, tabla de datos · Td en °C; resolución 0,01°</div>
+
+::: {.notes}
+La línea superior representa la cobertura de Td de PISCO v1.1: el registro disponible termina en 2016. La inferior representa Tmin de PISCO v1.2, que continúa hasta 2020. El tramo que falta en Td corresponde a cuatro años completos, de 2017 a 2020. Los anchos de las franjas son esquemáticos, no proporcionales a su duración.
+
+PISCO es un producto en cuadrícula: el territorio se divide en celdas y se asigna un valor diario a cada una. Una celda no equivale a una estación; el campo se construye a partir de observaciones y procedimientos de estimación espacial. La resolución de Td es 0,01 grados de latitud y longitud, aproximadamente un kilómetro, con variación según la ubicación.
+
+Se necesita estimar Td de los días faltantes utilizando Tmin de esos mismos días, que ya está disponible. Por eso se habla de reconstrucción de un registro pasado. Cuando más adelante se mencione Tmin «futura», se entenderá futura respecto al último día con Td disponible, no desconocida al realizar este trabajo.
+
+Fuente: `evidence/reports/paper/paper.qmd`, tabla de datos.
+
+Se reconstruye Td en 2017–2020 utilizando Tmin de esos mismos días.
+
+Esquema de cobertura; anchos no proporcionales al tiempo.
+:::
+
+## De dos enfoques ya evaluados a un foundational model {.standard}
+
+<div class="content"><div class="approaches"><div class="approach existing"><span class="tag">Enfoque ya evaluado</span><h3>Climatología diaria</h3><p>Repite el promedio histórico por celda y día del año.</p></div><div class="approach existing"><span class="tag">Enfoque ya evaluado</span><h3>LLR sobre anomalías</h3><p>Regresión local ponderada; receta por zona SENAMHI.</p></div><div class="approach new fragment"><div class="approach-inner"><span class="tag">Se incorpora ahora</span><h3>TimesFM</h3><p>Foundational model con historia de Td y Tmin.</p></div></div></div></div>
+
+<div class="source">Benchmark histórico · cinco modelos evaluados · misma referencia Td</div>
+
+::: {.notes}
+Se presentan tres enfoques. La climatología diaria asigna a cada celda y día del año su promedio histórico. Por ejemplo, para reconstruir un 15 de enero se utiliza el promedio de los 15 de enero del periodo de entrenamiento. Permite conservar el ciclo estacional, pero no responde por sí sola a las condiciones particulares de ese año.
+
+LLR significa regresión lineal local. Se ajusta una relación entre variables utilizando información próxima en el calendario; las condiciones del ajuste pueden variar por zona climática. TimesFM es un modelo de series temporales previamente entrenado, al que se suministra historia de Td e información de Tmin. Su bloque aparece al avanzar la animación.
+
+La comparación completa incluye otras dos referencias: igualar Td a Tmin y ajustar una regresión lineal ordinaria por zona, llamada OLS. En esta última se estima una recta Td = a + b × Tmin para cada zona. Se utilizan como referencias sencillas para comprobar cuánto aportan los enfoques más elaborados. A continuación se explica LLR antes de comparar resultados.
+
+Fuente: `evidence/reports/timesfm_benchmark/nacional_limpio/metrics_all.csv`; `evidence/reports/paper/paper.qmd`.
+:::
+
+## LLR aprende relaciones locales sobre anomalías {.standard}
+
+<div class="content"><div class="process"><div><span class="step">01</span><h3>Climatología</h3><p>Se resta la media histórica por celda y día del año.</p></div><div><span class="step">02</span><h3>Ajuste local</h3><p>Se ponderan días vecinos con un kernel tricúbico.</p></div><div><span class="step">03</span><h3>Receta por zona</h3><p>Se seleccionan variables y ventana en años de entrenamiento.</p></div><div><span class="step">04</span><h3>Reconstrucción</h3><p>Se recuperan °C; Td estimada alimenta los rezagos siguientes.</p></div></div></div>
+
+<div class="source">LLR = regresión lineal local · selección por zona SENAMHI × día del año</div>
+
+::: {.notes}
+El diagrama se lee de izquierda a derecha. Primero se calcula la climatología de cada celda y día del año con los años de entrenamiento. Después se resta ese valor a la temperatura. La diferencia se llama anomalía: si el promedio es 20 °C y el valor del día es 22 °C, la anomalía es +2 °C. Así se separa el ciclo estacional de las variaciones respecto a ese ciclo.
+
+El ajuste es local en el calendario: para estimar un día se da más peso a días cercanos de otros años y menos a días alejados. El kernel tricúbico es la función que asigna esos pesos; no hace falta desarrollar su fórmula para entender el procedimiento. Se ajustan coeficientes por celda y día del año, mientras la selección de variables y del ancho de la ventana se realiza por zona y día del año utilizando entrenamiento.
+
+Los predictores son las variables de entrada. Los rezagos son valores de días anteriores. Durante la reconstrucción ya no se dispone de Td observada: la estimación de un día se utiliza como entrada para el siguiente. Esto se llama reconstrucción recursiva y permite avanzar día a día, aunque también puede propagar errores. Al final se suma la climatología para recuperar temperaturas en °C.
+
+Fuente: `evidence/reports/paper/paper.qmd`, métodos; `evidence/docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml`.
+:::
+
+## Se valida ocultando años con Td conocida {.standard}
+
+<div class="content"><table class=""><thead><tr><th>Bloque</th><th>Entrenamiento</th><th>Td oculta</th><th>Horizonte</th></tr></thead><tbody><tr><td>ll1</td><td>1981–2015</td><td>2016</td><td>366 días</td></tr><tr><td>ll2</td><td>1981–2014</td><td>2015–2016</td><td>731 días</td></tr><tr><td>ll4</td><td>1981–2012</td><td>2013–2016</td><td>1.461 días</td></tr></tbody></table><p>Se comparan las mismas <strong>17.027 celdas</strong> y fechas, con climatología calculada solo en entrenamiento.</p></div>
+
+<div class="source">Referencia LLR limpia · Tmin del bloque oculto disponible en ambos métodos</div>
+
+::: {.notes}
+Para evaluar un método se simula un hueco en un periodo cuya Td sí está disponible. Se oculta ese tramo, se reconstruye sin mostrar sus valores de Td al modelo y luego se compara la estimación con la referencia guardada. Este procedimiento se denomina backtest.
+
+Se utilizan tres bloques: ll1 entrena hasta 2015 y oculta 2016; ll2 entrena hasta 2014 y oculta 2015–2016; ll4 entrena hasta 2012 y oculta 2013–2016. El bloque principal es ll4 porque reproduce una ausencia de cuatro años, como la que se quiere completar. El horizonte es la duración de ese tramo por reconstruir. Tmin de los días ocultos sí se utiliza porque también está disponible en el problema real.
+
+El panel principal contiene 17.027 celdas comunes: todos los métodos se comparan en las mismas ubicaciones y fechas. Una celda-día es un valor de una celda en una fecha. El panel incluye celdas fuera del Perú y no representa un promedio exclusivo de su territorio.
+
+Las climatologías y la selección de LLR se calculan con entrenamiento. En TimesFM se compararon nueve configuraciones de entrada en una muestra menor de ll4 y se escogió una sin reservar otro periodo independiente. Esto puede favorecer el resultado de la configuración elegida: se denomina optimismo de selección. Se conserva esa limitación al interpretar la comparación.
+
+Fuente: `evidence/reports/timesfm_benchmark/TRACEABILITY.md`; `evidence/docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml`.
+
+Las nueve variantes TimesFM se cribaron en ll4, sin un bloque de desarrollo independiente.
+:::
+
+## TimesFM obtiene el menor RMSE entre los cinco modelos {.standard}
+
+<div class="content"><img class="chart" src="figures/models.svg" alt="Comparación ll4 de TimesFM, LLR, climatología, OLS por zona y Td igual a Tmin. TimesFM obtiene 1,154 °C y reduce el RMSE en 6,05 % frente a LLR."></div>
+
+<div class="source">ll4 limpio · 17.027 celdas · 24.876.447 celdas-día · reducción relativa del RMSE</div>
+
+::: {.notes}
+El gráfico compara el error de los cinco métodos en los cuatro años ocultos, 2013–2016. RMSE significa raíz del error cuadrático medio: se calcula la diferencia entre cada estimación y la referencia, se eleva al cuadrado, se promedia y se extrae la raíz. Se expresa en °C, penaliza más los errores grandes y un valor menor indica mejor ajuste. No significa que todos los días tengan ese mismo error.
+
+TimesFM obtiene 1,154 °C, LLR 1,228 °C y climatología 1,535 °C. La reducción de TimesFM respecto a LLR es 6,05 %, calculada con los valores sin redondear: se divide la diferencia de RMSE entre el RMSE de LLR. Es una reducción relativa del indicador, no seis grados ni seis puntos de exactitud.
+
+OLS por zona y Td = Tmin tienen errores mayores. La referencia es la Td en cuadrícula de PISCO; no se trata de una validación independiente con estaciones. Este resultado establece cuál reproduce mejor esa referencia en el panel histórico. A continuación se comprueba si la ventaja también se repite entre ubicaciones.
+
+Fuente: `evidence/reports/timesfm_benchmark/nacional_limpio/metrics_all.csv`.
+:::
+
+## La ventaja se repite en casi todas las celdas {.standard}
+
+<div class="content"><img class="chart" src="figures/cells.svg" alt="Celdas donde TimesFM obtiene menor RMSE que LLR: 77,8 % en ll1; 98,9 % en ll2; 99,2 % en ll4."></div>
+
+<div class="source">Tamaños de efecto por bloque · pareado por celda frente a la referencia LLR limpia</div>
+
+::: {.notes}
+El promedio anterior podría mejorar aunque algunas ubicaciones empeoren. Aquí se calcula el RMSE de cada método por separado en cada celda y se cuenta en cuántas TimesFM tiene menor error que LLR. La comparación es pareada: se usan la misma celda y las mismas fechas para ambos.
+
+En ll4, TimesFM mejora en 99,24 % de las 17.027 celdas. Ese porcentaje cuenta ubicaciones, no días ni porcentaje de territorio peruano. La diferencia agregada de RMSE es aproximadamente 0,074 °C a favor de TimesFM. El intervalo de confianza del 95 %, de 0,074 a 0,075 °C, resume la incertidumbre estimada mediante el remuestreo aplicado; no es el rango de todos los errores individuales.
+
+Si se consultan los estadísticos adicionales: d de Cohen, 2,07, expresa la separación entre métodos en relación con la variabilidad de sus diferencias por celda. El valor p de permutación, 0,0002, indica que una diferencia de esta magnitud sería poco frecuente bajo la hipótesis de igualdad usada por la prueba; no es la probabilidad de que TimesFM sea correcto.
+
+La proporción favorable es 98,95 % en ll2 y 77,82 % en ll1. La ventaja resulta más extendida en los bloques largos de esta evaluación. Esto no demuestra por sí solo que la causa sea la recursión de LLR. Tampoco las pruebas corrigen la selección previa de variantes sobre ll4. Se pasa ahora a explicar cómo se utilizó TimesFM.
+
+Fuente: `evidence/reports/timesfm_benchmark/nacional_limpio/effect_sizes_all.csv`.
+
+ll4: 99,2 % de 17.027 celdas · Δ RMSE 0,074 °C, IC95 [0,074, 0,075].
+
+d de Cohen 2,07; p permutacional 0,0002. Se cuentan celdas, no valores diarios; en ll1, de un solo año, la ventaja alcanza 77,8 % de las celdas.
+:::
+
+## TimesFM utiliza un foundational model para reconstruir Td {.standard}
+
+<div class="content"><div class="pair "><div><p class="eyebrow">LLR · AJUSTE LOCAL</p><p>Se estiman coeficientes con el registro climático del proyecto.</p><p>Se adapta la relación a cada celda y estación del año.</p></div><div><p class="eyebrow blue">TIMESFM · FOUNDATIONAL MODEL</p><p>Se suministra la historia a un foundational model ya entrenado.</p><p>Se obtienen la mediana y nueve deciles, sin modificar pesos.</p></div></div></div>
+
+<div class="source">Versión evaluada: TimesFM 3.0 · checkpoint google/timesfm-3.0-pytorch</div>
+
+::: {.notes}
+Un modelo fundacional, o foundational model, es un modelo previamente entrenado para reutilizarse en distintas tareas de series temporales. En este trabajo se evaluó TimesFM 3.0 con sus pesos disponibles. Los pesos son los parámetros aprendidos durante ese entrenamiento previo.
+
+Zero-shot significa que no se volvieron a entrenar esos pesos con los datos del proyecto. Sí se configuró qué información entraba y cómo se transformaba; por eso zero-shot no significa ausencia de decisiones de selección. En LLR, en cambio, se estiman coeficientes directamente con el registro climático del proyecto.
+
+TimesFM entrega una mediana y nueve deciles, de q10 a q90. La mediana, q50, es el valor central de la distribución predictiva y se utiliza como estimación puntual. Los deciles son niveles que describen esa distribución: q10 corresponde al nivel del 10 % y q90 al del 90 %. Para interpretar q10–q90 como una cobertura efectiva del 80 % se necesita comprobar su calibración, es decir, si las frecuencias observadas coinciden con esos niveles. La forma de entrenamiento no explica por sí sola la ventaja: se revisa qué entradas se suministraron.
+
+Fuente: `evidence/docs/protocol/timesfm_manifest.yaml`; `evidence/experiments/timesfm/variants.py`.
+
+Zero-shot: se configura la entrada; no se reentrena el modelo.
+:::
+
+## En TimesFM, incorporar Tmin reduce el error {.standard}
+
+<div class="content"><img class="chart" src="figures/screen.svg" alt="RMSE de cuatro variantes: Td sin covariable 1,312; anomalía de Td sin covariable 1,278; Td con Tmin 0,872; anomalía de Td con anomalía de Tmin 0,839 °C."></div>
+
+<div class="source">Cribado limpio · ll4 · 1.092 celdas comunes · 1.595.412 celdas-día</div>
+
+::: {.notes}
+El cribado es una comparación inicial de configuraciones para elegir cuál llevar al panel principal. Aquí se muestran cuatro formas de entrada: Td sin transformar, anomalías de Td, Td acompañada de Tmin y anomalías de ambas variables. Las barras expresan RMSE; una barra menor indica menos error.
+
+Los valores son aproximadamente 1,312; 1,278; 0,872 y 0,839 °C, respectivamente. Se observa una reducción pequeña al transformar únicamente Td en anomalías y una reducción mayor al incorporar Tmin. La combinación de anomalías de Td y Tmin obtiene el menor RMSE entre las configuraciones mostradas.
+
+Esta comparación usa 1.092 celdas comunes, concentradas en el dominio con soporte, y 1.595.412 valores celda-día. No es el panel principal de 17.027 celdas. Por eso 0,839 °C no debe compararse directamente con 1,154 °C como si fueran resultados sobre la misma muestra. Además, la configuración se escogió usando este bloque, de modo que su resultado puede ser optimista. Se explica a continuación cómo se aplica la entrada elegida.
+
+Fuente: `evidence/reports/timesfm_benchmark/cribado_limpio/leaderboard.csv`; `evidence/reports/timesfm_benchmark/TRACEABILITY.md`.
+:::
+
+## La entrada seleccionada combina anomalías de Td y Tmin {.standard}
+
+<div class="content"><div class="process"><div><span class="step">01</span><h3>Historia</h3><p>Se resta a Td la climatología de entrenamiento.</p></div><div><span class="step">02</span><h3>Covariable</h3><p>Se transforma Tmin histórica y futura con su climatología.</p></div><div><span class="step">03</span><h3>Inferencia</h3><p>Se procesan las anomalías con pesos congelados.</p></div><div><span class="step">04</span><h3>Escala física</h3><p>Se suma la climatología Td a mediana y cuantiles.</p></div></div></div>
+
+<div class="source">Contexto completo desde 1981 · sin recorte de temperaturas negativas</div>
+
+::: {.notes}
+El proceso se lee de izquierda a derecha. A la historia de Td se le resta su climatología de entrenamiento. Se hace lo mismo con Tmin, utilizando su propia climatología. Así ambas series expresan cuánto se aparta cada día de su valor habitual.
+
+Tmin actúa como covariable: una entrada adicional que ayuda a reconstruir Td. Se suministra tanto su historia como sus valores en los días por completar. Aquí «futura» significa posterior al último día con Td disponible; esa Tmin ya se conoce al realizar la reconstrucción. No se suministra Td observada del bloque oculto.
+
+Inferencia significa ejecutar el modelo para obtener estimaciones. Se mantienen sus pesos congelados, es decir, sin entrenamiento adicional. Después se suma la climatología de Td a la mediana y a los cuantiles para volver de anomalías a grados Celsius. Se conservan valores negativos, porque una temperatura de punto de rocío bajo cero puede ser válida.
+
+El contexto es el tramo histórico que recibe el modelo, en esta configuración desde 1981; el horizonte es el tramo que debe completar. Con la entrada ya definida, se vuelve al panel principal para comparar distintos horizontes.
+
+Fuente: `evidence/experiments/timesfm/variants.py`; `evidence/reports/timesfm_benchmark/TRACEABILITY.md`.
+
+Tmin futura disponible + historia de Td → reconstrucción en °C.
+:::
+
+## La mejora frente a LLR se mantiene en los tres horizontes {.standard}
+
+<div class="content"><img class="chart" src="figures/skill.svg" alt="Dos gráficos separados: RMSE y skill frente a climatología para TimesFM y LLR en ll1, ll2 y ll4."></div>
+
+<div class="source">Backtest limpio · 17.027 celdas · ll1, ll2 y ll4 · skill basado en RMSE</div>
+
+::: {.notes}
+Se presentan dos indicadores en gráficos separados. RMSE mide error en °C y se prefiere un valor bajo. Skill mide la mejora relativa frente a climatología y se prefiere un valor alto. Aquí se define como 1 − RMSE del método dividido entre RMSE de climatología, siempre dentro del mismo bloque y muestra.
+
+Un skill de 0 significa igual RMSE que climatología; 0,25 significa una reducción del 25 % en RMSE; un valor negativo significa que el método tiene más error que climatología. No es un porcentaje de días acertados.
+
+TimesFM tiene menor RMSE y mayor skill que LLR en los tres bloques. En ll4, el skill es aproximadamente 0,249 para TimesFM y 0,200 para LLR. La referencia de estos dos valores es climatología, no la comparación directa entre TimesFM y LLR. Dentro de cada bloque, RMSE y skill expresan el mismo orden mediante escalas distintas; no son pruebas independientes.
+
+Los bloques comparten parte de sus fechas y cambian tanto los años evaluados como la longitud de entrenamiento. Por eso no se atribuyen sus diferencias únicamente a reconstruir más años. Se revisa ahora cómo varía el resultado por zona climática.
+
+Fuente: `evidence/reports/timesfm_benchmark/nacional_limpio/metrics_all.csv`.
+
+Skill = 1 − RMSE / RMSE climatológico. Mayor es mejor.
+
+La referencia cambia entre bloques; RMSE y skill se leen juntos.
+:::
+
+## El skill se mantiene positivo en las 33 unidades climáticas medidas {.standard}
+
+<div class="content"><div class="pair zonal"><div><img class="map" src="figures/skill_zonas.png" alt="Mapa del Perú con cada unidad climática coloreada por el skill de TimesFM frente a la climatología; el azul más intenso indica mayor skill."></div><div><p class="eyebrow blue">SKILL DE TIMESFM FRENTE A CLIMATOLOGÍA</p><p>Se asigna a cada unidad climática un único valor, calculado con las celdas del panel que le corresponden.</p><div class="map-legend stack"><span><i style="background:#DCE9F4"></i>0,21–0,29</span><span><i style="background:#9BC2DF"></i>0,29–0,37</span><span><i style="background:#4E8CBE"></i>0,37–0,45</span><span><i style="background:#0E5B8C"></i>0,45–0,53</span></div></div></div></div>
+
+<div class="source">Artifact · ll4 limpio · 17.027 celdas · skill = 1 − RMSE / RMSE climatológico por unidad climática</div>
+
+::: {.notes}
+El mapa muestra el skill de TimesFM frente a climatología en ll4. Las unidades corresponden a la clasificación climática de Thornthwaite, que agrupa condiciones de humedad y temperatura. Sus códigos, como A (r) A′, son etiquetas climáticas; no identifican modelos ni estaciones.
+
+El azul más intenso representa mayor reducción relativa de RMSE respecto a climatología. Cada unidad tiene un único valor, calculado con las celdas del panel que pertenecen a ella. Se agrupan esos valores en cuatro intervalos de igual amplitud. No se está mostrando el error de cada píxel ni variación dentro de una unidad. El gris indica ausencia de celdas evaluadas, no ausencia de mejora.
+
+El skill es positivo en las 33 unidades medidas y el de TimesFM supera al de LLR en todas ellas. Va aproximadamente de 0,209 en la clase amazónica A (r) A′ a 0,530 en E (d) A′. Las muestras son desiguales: la primera aporta 7.091 celdas y la segunda 267. El valor máximo procede de una muestra menor, cuya representatividad requiere más cautela.
+
+El cálculo incluye celdas del panel fuera del Perú, aunque el mapa solo dibuja la extensión peruana de cada unidad. Se interpreta como un resultado por clase climática de la muestra, no como una medición completa de todo el territorio coloreado. Se pasa después a revisar si también se reproduce la distribución de temperaturas.
+
+Fuente: `evidence/artifact_datos.json`, `zonas` y `capas.zona`, decodificados y verificados en `artifact_figures.py`; `evidence/reports/timesfm_benchmark/nacional_limpio/metrics_all.csv`.
+
+TimesFM supera a LLR en las 33 unidades, no solo en el promedio nacional.
+
+El valor es constante dentro de cada unidad; el mapa no muestra variación entre celdas. Las unidades sin celdas en el panel quedan en gris.
+
+El skill por unidad se calcula con celdas del panel que exceden el Perú; el mapa dibuja solo la extensión peruana de cada unidad.
+:::
+
+## La distribución de TimesFM se acerca más a la referencia {.standard}
+
+<div class="content"><img class="chart" src="figures/distribution.svg" alt="Histogramas de Td de referencia, TimesFM y LLR sobre 24.876.447 pares."></div>
+
+<div class="source">Artifact · backtest limpio 2013–2016 · 24.876.447 pares celda-día</div>
+
+::: {.notes}
+Un histograma reúne los valores en intervalos de temperatura y muestra su frecuencia. El eje horizontal indica Td en °C; la altura permite comparar qué temperaturas son más frecuentes en la referencia y en cada reconstrucción. Se reúnen 24.876.447 pares celda-día de 2013–2016, sin conservar en este gráfico el orden de los días.
+
+La divergencia KL resume cuánto difiere la distribución de un método de la distribución de referencia. Un valor menor indica mayor parecido según esa medida. TimesFM obtiene 0,007333 y LLR 0,011026 nats. «Nats» es la unidad asociada al logaritmo natural utilizado; estos valores no son grados ni porcentajes de error.
+
+El histograma mostrado agrupa temperaturas cada 0,5 °C. La KL se calculó con intervalos de 0,1 °C y un pseudoconteo de 0,5: una pequeña cantidad añadida a los conteos para evitar problemas de cálculo con intervalos vacíos. Se mantienen iguales estas decisiones para comparar métodos.
+
+Una distribución parecida no garantiza que se haya asignado la temperatura correcta a cada día o lugar. Se podría reproducir la cantidad de días cálidos y ubicarlos en fechas equivocadas. Por eso este resultado complementa el RMSE. A continuación se revisan diferencias según el respaldo espacial de los datos.
+
+Fuente: `evidence/artifact_datos.json`, `kl`; snapshot de `reports/timesfm_benchmark/artifact/datos.js`.
+:::
+
+## El error aumenta cuando disminuye el soporte observacional {.standard}
+
+<div class="content"><img class="chart" src="figures/tiers.svg" alt="RMSE aumenta de dentro del dominio a más de 200 km; se presenta el sesgo por separado."></div>
+
+<div class="source">ll4 limpio · distancia al dominio clasificado; no a la estación más cercana</div>
+
+::: {.notes}
+El soporte observacional se refiere al respaldo de mediciones que tienen los campos de origen. Aquí no se dispone de una medida directa de ese respaldo en cada celda: se utiliza como indicador la distancia al área cubierta por los polígonos de clasificación climática del SENAMHI. No es distancia a la estación más cercana, y estar dentro no garantiza una estación en cada celda.
+
+Se separan cinco grupos: dentro del dominio, fuera a 0–50 km, a 50–100 km, a 100–200 km y a más de 200 km. Si aparecen las etiquetas inglesas, corresponden a within, near, marginal, extrapolated y unsupported. «Sin soporte» es el nombre del último grupo; no demuestra ausencia absoluta de toda observación.
+
+El RMSE aumenta al alejarse de ese dominio. TimesFM conserva menor RMSE que LLR en los cinco grupos. El sesgo se muestra por separado: es el promedio de estimación menos referencia. Un sesgo positivo indica sobreestimación media y uno negativo, subestimación; cuanto más cerca de cero, menor desplazamiento medio. Errores positivos y negativos pueden cancelarse, de modo que menor sesgo no garantiza menor RMSE. En esta comparación el sesgo absoluto puede favorecer a LLR.
+
+Hasta aquí se midió error sobre años con Td de referencia. Se cambia ahora a 2017–2020, donde esa referencia no está disponible y cambia lo que se puede concluir.
+
+Fuente: `evidence/reports/timesfm_benchmark/nacional_limpio/tiers_texto_limpio.csv`; `evidence/reports/paper/paper.qmd`, análisis de soporte.
+:::
+
+## En 2017–2020 se mide acuerdo entre reconstrucciones {.standard}
+
+<div class="content"><div class="stats four"><div><strong>2.178.827</strong><span>celdas comunes</span></div><div><strong>0,465</strong><span>°C · RMSE entre productos</span></div><div><strong>+0,053</strong><span>°C · media TimesFM − LLR</span></div><div><strong>0,36 / 0,65</strong><span>°C · dentro del dominio / sin soporte</span></div></div></div>
+
+<div class="source">Producto real · comparación pareada TimesFM − LLR; no es error frente a observaciones</div>
+
+::: {.notes}
+Se comparan los dos productos reconstruidos de 2017–2020 en 2.178.827 celdas comunes. Son 1.461 días y 3.183.266.247 pares diarios. Cada par contiene un valor de TimesFM y uno de LLR para el mismo lugar y fecha.
+
+El RMSE entre productos es 0,465 °C. Se calcula como antes, pero la diferencia es entre dos estimaciones; por tanto mide su separación, no error respecto a la realidad. La media TimesFM menos LLR es +0,053 °C: TimesFM resulta ligeramente más cálido en promedio. Una media pequeña puede ocultar diferencias positivas y negativas que se cancelan.
+
+La separación por soporte es aproximadamente 0,36 °C dentro del dominio y 0,65 °C en el grupo a más de 200 km. Los productos se parecen más en el primer grupo. Ambos utilizan Tmin y pueden compartir errores de sus datos de origen; coincidir no garantiza exactitud.
+
+Se revisa después si esa diferencia aumenta con el tiempo y si el acuerdo promedio oculta comportamientos distintos en los valores extremos.
+
+Fuente: `evidence/reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv`; `evidence/reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv`.
+
+No se dispone de Td observada en 2017–2020: el acuerdo no demuestra exactitud.
+
+Se comparan 3.183.266.247 pares diarios sobre los 1.461 días. Los productos se separan más donde falta soporte observacional.
+:::
+
+## El acuerdo no se degrada a lo largo de los cuatro años {.standard}
+
+<div class="content"><img class="chart" src="figures/drift.svg" alt="Diferencia diaria media TimesFM − LLR durante 2017–2020, con media móvil de 31 días y tendencia ajustada casi plana."></div>
+
+<div class="source">Artifact · campo.deriva y campo.anomalia · 1.461 días sin Td observada</div>
+
+::: {.notes}
+El eje horizontal recorre 2017–2020. La serie representa la diferencia media diaria TimesFM menos LLR. Los valores por encima de cero indican que TimesFM es más cálido en promedio ese día; por debajo, que es más frío. La media móvil de 31 días suaviza las oscilaciones diarias para facilitar la lectura.
+
+La pendiente ajustada resume si la separación crece o disminuye sistemáticamente. Se estima en −0,005 °C por año, con intervalo de confianza del 95 % de −0,043 a +0,033. Como el intervalo incluye cero, no se detecta una tendencia clara de separación con este análisis. Esto no demuestra que la diferencia sea exactamente constante. La media del primer año es +0,064 °C y la del último, −0,007 °C.
+
+HAC es el ajuste empleado para estimar la incertidumbre admitiendo que los días vecinos pueden estar relacionados y que la variabilidad no tiene que ser constante. Evita tratar cada diferencia diaria como completamente independiente.
+
+El resultado describe acuerdo entre productos, no exactitud ni ausencia de error acumulado frente a la realidad. Por separado, sus anomalías respecto a climatología aumentan durante estos cuatro años, pero ese cambio corto no permite concluir una tendencia climática de largo plazo. Se pasa a los valores extremos.
+
+Fuente: `evidence/artifact_datos.json`, `campo.deriva` y `campo.anomalia`.
+
+Pendiente −0,005 °C/año, IC95 [−0,043; 0,033]: compatible con cero.
+
+Media del primer año +0,064 °C; del último −0,007 °C. Error estándar HAC; mide acuerdo entre productos, no exactitud.
+:::
+
+## La cola cálida se concentra fuera del dominio con soporte {.standard}
+
+<div class="content"><img class="chart" src="figures/tail.svg" alt="Superaciones de 35 °C por soporte y celdas afectadas; cero dentro del dominio en ambos productos."></div>
+
+<div class="source">2017–2020 · porcentajes sobre celdas-día; celdas afectadas se muestran por separado</div>
+
+::: {.notes}
+La cola cálida corresponde a los valores más altos de la distribución de temperatura de rocío; aquí se revisan los que superan 35 °C. La palabra «cola» se refiere al extremo de la distribución, no a una duración larga en el tiempo.
+
+El dominio con soporte se aproxima mediante el área cubierta por los polígonos de clasificación climática del SENAMHI. Se usa la distancia a esa área como indicador del respaldo observacional de los campos de origen. No se mide la distancia a la estación más cercana ni se garantiza que cada celda interior tenga una estación.
+
+El gráfico separa dos cantidades. El porcentaje de superaciones cuenta valores diarios: una celda con diez días sobre el umbral aporta diez superaciones. El recuento de celdas afectadas cuenta esa misma ubicación una sola vez, aunque supere el umbral varios días.
+
+En 2017–2020 no aparece ninguna superación de 35 °C dentro del dominio clasificado en ninguno de los dos productos. Las superaciones se concentran principalmente a más de 200 km de él. TimesFM presenta 0,1715 % de valores sobre el umbral y LLR 0,1326 %, respecto al conjunto de valores diarios de cada producto.
+
+El patrón es consistente con una limitación en zonas de extrapolación, pero por sí solo no demuestra su causa ni que cada superación sea un error. Los 35 °C son un umbral de diagnóstico, no un límite físico universal. Se revisa ahora dónde están esas celdas.
+
+Fuente: `evidence/reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv`; `evidence/reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv`.
+
+Valores >35 °C: TimesFM 0,1715 % · LLR 0,1326 % .
+
+Dentro del dominio: cero en ambos .
+:::
+
+## La cola cálida aparece donde la red de estaciones no llega {.standard}
+
+<div class="content"><div class="pair "><div><p class="eyebrow">RED DE OBSERVACIÓN SENAMHI</p><img class="map-pair" src="figures/llauca_estaciones.png" alt="Mapa de SENAMHI con las estaciones convencionales: densas en costa y sierra, muy escasas en el llano amazónico y ausentes al otro lado de la frontera nororiental."></div><div><p class="eyebrow">CELDAS CON Td &gt; 35 °C EN 2017–2020</p><img class="map-pair" src="figures/mapa_cola.png" alt="Mapa de la cuadrícula PISCO ampliada: Perú en gris azulado, zona climática A (r) A′ en ámbar y celdas con superaciones de 35 °C en rojo, todas al nororiente fuera del Perú."><div class="map-legend"><span><i style="background:#BCC8D0"></i>Perú</span><span><i style="background:#E3C68C"></i>Zona climática A (r) A′</span><span><i style="background:#B02A1E"></i>Td > 35 °C</span></div></div></div></div>
+
+<div class="source">Izquierda: Llauca (2025), diap. 3, reproducida sin modificar · Derecha: evidence/artifact_datos.json, capas y campo.cola.capa</div>
+
+::: {.notes}
+A la izquierda se muestra la red de estaciones de la presentación de SENAMHI de 2025; a la derecha, la ubicación de las superaciones de 35 °C en las reconstrucciones. En el mapa derecho el gris azulado representa Perú, el ámbar la clase climática amazónica A (r) A′ y el rojo las celdas con al menos una superación en alguno de los productos.
+
+La comparación visual sitúa la cola en el sector nororiental de la cuadrícula ampliada, más allá del Perú, hacia una región con menor cobertura de la red mostrada. La clasificación A (r) A′ describe condiciones de clima, no presencia de estaciones. Abarca 909.274 celdas, de las cuales 276.132 están dentro del Perú; por tanto, pertenecer a esa clase no equivale a estar fuera del país ni a carecer de soporte.
+
+La unión de celdas con alguna superación en los dos productos contiene 151.845 ubicaciones, todas fuera del Perú. Ninguna coincide con las celdas del panel de backtest. Así se entiende por qué un menor error histórico en ese panel no resuelve la evaluación de esta cola: no se midió exactamente sobre sus ubicaciones.
+
+PISCO es un campo estimado a partir de observaciones y puede tener menor respaldo donde escasean estaciones. Este es un mecanismo plausible para el patrón compartido, no una causalidad demostrada por estos mapas. La red ilustrada corresponde a 2025; no se dispone aquí de las coordenadas históricas necesarias para cuantificar la distancia a las estaciones utilizadas en 1981–2016. Se revisa a continuación cuántos valores quedan por encima de distintos umbrales.
+
+Fuente: `reference/3. PPT_llauca_pisco_2025.pptx`, diapositiva 3; `evidence/artifact_datos.json`, `capas.categoria`/`zona`/`muestreo` y `campo.cola.capa`, decodificados y verificados en `artifact_figures.py`.
+
+Zona climática A (r) A′: 909.274 celdas (276.132 en Perú). Cola: 151.845 celdas, 100 % fuera del Perú; el panel de backtest cubre solo 2147 de sus 8.272 celdas en esa zona y ninguna coincide con la cola.
+:::
+
+## En la selva sin soporte, TimesFM presenta una cola más pesada {.standard}
+
+<div class="content"><img class="chart" src="figures/survival.svg" alt="Curvas de excedencia en la selva a más de 200 km y dentro del dominio. Eje vertical logarítmico."></div>
+
+<div class="source">Artifact · 2017–2020 · fracción de valores diarios con Td ≥ umbral · sin Td observada</div>
+
+::: {.notes}
+Estas son curvas de excedencia: para cada temperatura del eje horizontal, la altura indica qué proporción de valores la supera. Por ejemplo, a 35 °C se lee la fracción de temperaturas de rocío mayores que 35 °C. Una curva más alta indica más superaciones del mismo umbral.
+
+Se mantiene la misma clase climática amazónica y se comparan dos grupos: celdas a más de 200 km del dominio y celdas dentro de él. Esto permite revisar si la diferencia también aparece dentro de una misma clase, en lugar de atribuirla solo a comparar climas distintos.
+
+El eje vertical es logarítmico: distancias iguales representan cambios por un factor, como pasar de una frecuencia a otra diez veces menor, y no restas iguales. Se usa para poder ver eventos muy poco frecuentes. Las probabilidades cero se omiten porque no tienen representación en esa escala; una curva que termina no implica datos faltantes.
+
+En la selva alejada del dominio, TimesFM tiene una cola más pesada: produce más valores por encima de los umbrales altos. «Más pesada» describe mayor frecuencia de extremos. No determina cuál método se aproxima más a la realidad, porque en 2017–2020 falta Td independiente para comprobarlo. Se revisa después si esos extremos aparecen en los mismos meses.
+
+Fuente: `evidence/artifact_datos.json`, `campo.cola.supervivencia`.
+
+Se reduce el error histórico y persisten extremos en el producto reconstruido.
+
+Línea vertical: 35 °C; escala logarítmica; ceros omitidos.
+:::
+
+## La cola de noviembre es común a los dos métodos {.standard}
+
+<div class="content"><img class="chart" src="figures/tail_month.svg" alt="Porcentaje mensual de valores de Td sobre 35 °C en la clase amazónica A (r) A′: noviembre domina en ambos productos y los demás meses quedan cerca de cero."></div>
+
+<div class="source">Artifact · productos 2017–2020 · porcentajes sobre valores diarios de cada mes</div>
+
+::: {.notes}
+El eje horizontal muestra los meses. Se cuenta qué porcentaje de los valores diarios de la clase amazónica A (r) A′ supera 35 °C en cada mes de 2017–2020. Noviembre presenta el mayor porcentaje en ambos productos: aproximadamente 4,14 % para TimesFM y 3,73 % para LLR.
+
+Se deben distinguir dos porcentajes. La tasa de noviembre divide sus superaciones entre todos los valores diarios de ese mes y clase climática. La concentración anual divide las superaciones de noviembre entre todas las superaciones del periodo: noviembre reúne 82,8 % de las de TimesFM y 96,4 % de las de LLR. No significa que el 82,8 % de las temperaturas de noviembre supere 35 °C.
+
+La coincidencia de mes sugiere un componente compartido de los datos o del ciclo estacional, pero no prueba su origen. TimesFM también presenta más superaciones entre agosto y octubre: 0,246 % frente a 0,031 % en LLR. Por encima de 38 °C tiene alrededor de 1,41 veces la cantidad de valores de LLR, es decir, aproximadamente 41 % más.
+
+Se delimita así la revisión por ubicación, rango de temperatura y mes. El siguiente criterio es el tiempo de cálculo necesario para generar el producto.
+
+Fuente: `evidence/artifact_datos.json`, `campo.cola.mes`.
+
+Noviembre concentra 82,8 % de las superaciones de TimesFM y 96,4 % de las de LLR, con tasas parecidas (4,14 % y 3,73 %).
+
+La separación entre métodos aparece en agosto–octubre (0,246 % frente a 0,031 %) y por encima de 38 °C. 35 °C es un umbral diagnóstico; no un límite físico universal.
+:::
+
+## El contexto largo aumenta el costo de TimesFM {.standard}
+
+<div class="content"><img class="chart" src="figures/cost.svg" alt="Con horizonte de 1.461 días y lote 16, 32 celdas requieren 1,51; 3,46; 10,15 segundos para contextos de 731; 4.018; 11.688 días."></div>
+
+<div class="source">Sondeo TimesFM: RTX A2000 12 GB · cuantiles y covariable · 32 celdas por medición</div>
+
+::: {.notes}
+El contexto es la cantidad de días históricos que se suministra al modelo; el horizonte es la cantidad de días que se reconstruye. En este sondeo se mantiene un horizonte de 1.461 días y se aumenta el contexto. Se mide el tiempo para procesar 32 celdas con lotes de 16; un lote es un grupo de series procesadas juntas.
+
+En una GPU RTX A2000 de 12 GB, los contextos de 731, 4.018 y 11.688 días requieren aproximadamente 1,51; 3,46 y 10,15 segundos, respectivamente. Se incluyen covariable y cuantiles. Más historia implica más tiempo en esta medición; el gráfico no demuestra por sí mismo que ese costo produzca una mejora de exactitud.
+
+En otra corrida medida, TimesFM procesó 436.519 celdas en 23 horas y 48 minutos con TF32, una modalidad numérica que acelera ciertos cálculos en GPU. Es un tiempo observado para esa configuración, no para toda la cuadrícula nacional.
+
+La referencia de LLR de unos 20 minutos parte de coeficientes ya calculados, usa otra cobertura y no documenta aquí el hardware. No se divide un tiempo por otro para afirmar cuántas veces es más rápido: faltaría igualar recursos, cobertura y operaciones incluidas. Con este límite se incorpora el costo a la decisión de uso.
+
+Fuente: `evidence/reports/timesfm_benchmark/coste_throughput.csv`; `evidence/reports/timesfm_benchmark/README.md`; `evidence/reports/timesfm_benchmark/limitaciones.md`.
+
+TimesFM: 23 h 48 min medidos / 436.519 celdas, TF32. LLR: ≈20 min / grid completo, coeficientes disponibles.
+:::
+
+## El menor error histórico convive con límites de uso {.standard}
+
+<div class="content"><div class="pair "><div><h3>Evidencia disponible</h3><p>Se reduce el RMSE histórico ll4 en <strong>6,05 %</strong> con TimesFM.</p><p>LLR presenta menor sesgo agregado ll4 y permite reconstrucción rápida con coeficientes disponibles.</p></div><div><h3>Límites de interpretación</h3><p>Se mantiene optimismo de selección y una cobertura que excede el Perú.</p><p>El acuerdo 2017–2020 no valida exactitud; la cola cálida requiere revisión fuera del dominio.</p></div></div></div>
+
+<div class="source">Comparación con referencia limpia · sin afirmar superioridad para cualquier región</div>
+
+::: {.notes}
+Se reúnen los resultados sin reducir la decisión a un único indicador. En el panel histórico de cuatro años, TimesFM tiene un RMSE 6,05 % menor que LLR. Esto significa que reproduce mejor la Td de referencia según esa medida en esa muestra.
+
+LLR presenta menor sesgo absoluto agregado en ll4: −0,033 °C frente a +0,104 °C de TimesFM. Un sesgo cercano a cero indica menor desplazamiento medio, pero puede coexistir con errores individuales mayores. Por eso es posible que TimesFM tenga mejor RMSE y LLR menor sesgo. Ese orden del sesgo tampoco se conserva necesariamente en todos los bloques.
+
+La interpretación está limitada por la selección de la configuración TimesFM usando ll4 y por un panel que excede el territorio peruano. Para 2017–2020 se observó acuerdo entre reconstrucciones, pero no se midió exactitud independiente. Ambos productos tienen una cola cálida fuera del dominio clasificado y TimesFM presenta más superaciones.
+
+El resultado respalda continuar la evaluación de TimesFM, especialmente donde se busque menor RMSE, y mantener la revisión de extremos y del respaldo de los datos. La última diapositiva organiza estos criterios para elegir según la aplicación.
+
+Fuente: `evidence/reports/timesfm_benchmark/nacional_limpio/metrics_all.csv`; `evidence/reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv`; `evidence/reports/timesfm_benchmark/TRACEABILITY.md`.
+
+Se requiere validación independiente de 2017–2020 antes de atribuir exactitud al producto.
+:::
+
+## La elección depende del objetivo y las condiciones de uso {.standard}
+
+<div class="content"><table class="decision"><thead><tr><th>Criterio</th><th>TimesFM 3.0 evaluado</th><th>LLR evaluado</th></tr></thead><tbody><tr><td>RMSE histórico ll4</td><td>1,154 °C</td><td>1,228 °C</td></tr><tr><td>Sesgo agregado ll4</td><td>+0,104 °C</td><td>−0,033 °C</td></tr><tr><td>Cuantiles</td><td>q10–q90; calibración por revisar</td><td>Salida determinista</td></tr><tr><td>Costo</td><td>Depende del contexto y GPU</td><td>Reconstrucción rápida con coeficientes</td></tr><tr><td>Cola cálida 2017–2020</td><td>Más valores >35 °C</td><td>Menos valores >35 °C</td></tr><tr><td>Uso de esta versión</td><td>Pesos: investigación no comercial</td><td>Se evalúan condiciones del proyecto</td></tr></tbody></table></div>
+
+<div class="source">Resultados históricos de este panel · aviso de licencia oficial consultado el 13-10-2026</div>
+
+::: {.notes}
+La tabla se lee por criterio. En RMSE histórico ll4, TimesFM obtiene 1,154 °C y LLR 1,228 °C. En sesgo agregado, LLR queda más cerca de cero. No hay contradicción: RMSE resume magnitud de errores, mientras el sesgo resume su dirección media.
+
+TimesFM entrega q10–q90 además de la mediana. Estos cuantiles pueden ser útiles para describir incertidumbre, pero su calibración debe comprobarse antes de presentarlos como intervalos fiables. La versión LLR evaluada entrega una estimación puntual, llamada salida determinista.
+
+En operación, TimesFM requiere considerar longitud del contexto y recursos de GPU. LLR permite reconstruir con rapidez cuando ya se dispone de coeficientes. En los extremos de 2017–2020, LLR presenta menos valores sobre 35 °C, aunque falta una referencia independiente para decidir cuáles corresponden a condiciones reales.
+
+La fila de uso recoge el aviso de licencia archivado y consultado el 13 de octubre de 2026: los pesos descargados de la versión TimesFM 3.0 evaluada tienen condiciones de investigación no comercial y fuera de producción. No se confunde la licencia de los pesos con la del código; los servicios autorizados de Google Cloud tienen condiciones distintas. Para un cambio de uso se deben revisar las condiciones aplicables.
+
+Si el objetivo es reducir el RMSE histórico y evaluar salidas con cuantiles, los resultados apoyan seguir con TimesFM. Si se necesita interpretar los ajustes locales o reconstruir rápidamente con coeficientes disponibles, LLR conserva ventajas. Se cierra con una decisión condicionada por el uso: antes de atribuir exactitud al producto de 2017–2020 se necesita validación independiente, especialmente en los extremos y en las zonas con menor soporte.
+
+Fuente: `evidence/reports/timesfm_benchmark/nacional_limpio/metrics_all.csv`; `evidence/reports/timesfm_benchmark/README.md`; `evidence/timesfm_license_notice.json`.
+
+Pesos descargados de TimesFM 3.0: uso no comercial y fuera de producción. Servicios autorizados de Google Cloud: condiciones distintas.
+:::

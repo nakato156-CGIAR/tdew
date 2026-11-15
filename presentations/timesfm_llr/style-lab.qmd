@@ -1,0 +1,240 @@
+---
+pagetitle: "Evaluación de paletas · TimesFM–LLR"
+format:
+  revealjs:
+    theme: [white, style-lab.scss]
+    margin: 0
+    transition: none
+    background-transition: none
+    footer: ""
+    controls: false
+    menu: false
+    progress: false
+    center: false
+    auto-stretch: false
+---
+
+## Siete paletas para una misma composición {.lab-slide .palette-scientific #paletas data-background-color="#FAFBFC"}
+
+```{=html}
+<div class="lab-label">TDEW · Evaluación visual</div><div class="lab-body"><p>Se mantienen el contenido, los datos y las dimensiones.<br>Se comparan únicamente los colores.</p><div class="palette-rows"><div class="palette-row"><strong>Científica</strong><span class="swatch" style="background:#FAFBFC;color:#172B4D">Fondo<br>#FAFBFC</span><span class="swatch" style="background:#172B4D;color:#FAFBFC">Texto<br>#172B4D</span><span class="swatch" style="background:#FAFBFC;color:#0072B2;border-color:#0072B2">TimesFM<br>#0072B2</span><span class="swatch" style="background:#FAFBFC;color:#B45309;border-color:#B45309">LLR<br>#B45309</span></div><div class="palette-row"><strong>Océano</strong><span class="swatch" style="background:#F7FBFA;color:#153E46">Fondo<br>#F7FBFA</span><span class="swatch" style="background:#153E46;color:#F7FBFA">Texto<br>#153E46</span><span class="swatch" style="background:#F7FBFA;color:#007F7A;border-color:#007F7A">TimesFM<br>#007F7A</span><span class="swatch" style="background:#F7FBFA;color:#B64A2B;border-color:#B64A2B">LLR<br>#B64A2B</span></div><div class="palette-row"><strong>Andes</strong><span class="swatch" style="background:#FAFAF6;color:#23382C">Fondo<br>#FAFAF6</span><span class="swatch" style="background:#23382C;color:#FAFAF6">Texto<br>#23382C</span><span class="swatch" style="background:#FAFAF6;color:#287547;border-color:#287547">TimesFM<br>#287547</span><span class="swatch" style="background:#FAFAF6;color:#7952A3;border-color:#7952A3">LLR<br>#7952A3</span></div><div class="palette-row"><strong>Granate</strong><span class="swatch" style="background:#FFFAF8;color:#34262B">Fondo<br>#FFFAF8</span><span class="swatch" style="background:#34262B;color:#FFFAF8">Texto<br>#34262B</span><span class="swatch" style="background:#FFFAF8;color:#9E1B34;border-color:#9E1B34">TimesFM<br>#9E1B34</span><span class="swatch" style="background:#FFFAF8;color:#246B8E;border-color:#246B8E">LLR<br>#246B8E</span></div><div class="palette-row"><strong>Nocturna</strong><span class="swatch" style="background:#111827;color:#F3F4F6">Fondo<br>#111827</span><span class="swatch" style="background:#F3F4F6;color:#111827">Texto<br>#F3F4F6</span><span class="swatch" style="background:#111827;color:#56B4E9;border-color:#56B4E9">TimesFM<br>#56B4E9</span><span class="swatch" style="background:#111827;color:#F0C75E;border-color:#F0C75E">LLR<br>#F0C75E</span></div></div></div><div class="lab-source">Se utilizan las flechas para avanzar; se pulsa O para ver el conjunto.<br>Se presentan muestras de estilo, sin resultados del experimento.</div>
+```
+
+## Dos propuestas adicionales de Claude {.lab-slide .palette-scientific #paletas-claude data-background-color="#FAFBFC"}
+
+```{=html}
+<div class="lab-label">TDEW · Alternativas 6 y 7</div>
+<div class="lab-body"><p>Se incorporan dos alternativas basadas en ambos PDF.<br>Se conservan las cinco paletas originales.</p><div class="palette-rows"><div class="palette-row"><strong>Volcánica</strong><span class="swatch" style="background:#19140F;color:#F5EFE6">Fondo<br>#19140F</span><span class="swatch" style="background:#F5EFE6;color:#19140F">Texto<br>#F5EFE6</span><span class="swatch" style="background:#19140F;color:#4FB3BF">TimesFM<br>#4FB3BF</span><span class="swatch" style="background:#19140F;color:#FF8F66">LLR<br>#FF8F66</span></div><div class="palette-row"><strong>Orquídea</strong><span class="swatch" style="background:#FAF7F2;color:#2B2730">Fondo<br>#FAF7F2</span><span class="swatch" style="background:#2B2730;color:#FAF7F2">Texto<br>#2B2730</span><span class="swatch" style="background:#FAF7F2;color:#9C2B6E">TimesFM<br>#9C2B6E</span><span class="swatch" style="background:#FAF7F2;color:#1C6E5D">LLR<br>#1C6E5D</span></div></div><p class="minor" style="margin-top:32px">Se consideran la discriminación visual del material MIT y la distinción entre preferencia, armonía y figura sobre fondo de Schloss y Palmer.</p><p class="minor">Se mantiene la identidad de los modelos mediante color, trazo y marcador.</p></div>
+<div class="lab-source">Diseño de paletas: Claude Code · Se documentan colores, justificación y páginas en DESIGN.md.<br>Se adoptó Científica; las otras paletas se conservan como referencia.</div>
+```
+
+## TimesFM en el proyecto TDEW {.lab-slide .palette-scientific data-background-color="#FAFBFC" #portada-scientific}
+
+```{=html}
+<div class="lab-label">Científica · 1/3 · Portada</div>
+<div class="lab-body lab-grid cover-grid">
+  <div class="cover-copy"><h3>Series temporales<br>para estimar<br>el punto de rocío</h3><p class="subtitle">Comparación con la regresión<br>lineal local de Palacios</p><p class="minor">Se propone un diseño para una exposición<br>de 15–20 minutos.</p></div>
+  <div><svg viewBox="0 0 448 400" role="img" aria-label="Motivo abstracto de dos series temporales, sin datos científicos."><path class="grid-line" fill="none" d="M24 80 H424 M24 180 H424 M24 280 H424"/><path class="timesfm" d="M24 254 L94 194 L164 224 L234 132 L304 154 L374 84 L424 114"/><path class="llr" d="M24 274 L94 214 L164 204 L234 174 L304 134 L374 144 L424 94"/><circle class="timesfm-marker" cx="234" cy="132" r="7"/><rect class="llr-marker" x="227" y="167" width="14" height="14"/></svg></div>
+</div><div class="lab-source">Muestra de portada · Motivo abstracto, sin resultados medidos.<br>Se incorporará la autoría al desarrollar la presentación.</div>
+```
+
+## Se comparan dos enfoques sobre una tarea común {.lab-slide .palette-scientific data-background-color="#FAFBFC" #metodos-scientific}
+
+```{=html}
+<div class="lab-label">Científica · 2/3 · Comparación de métodos</div>
+<div class="lab-body lab-grid method-grid">
+  <div class="method-column"><h3><span class="identity-line" aria-hidden="true"></span>TimesFM</h3><dl><dt>Entrada</dt><dd>Contexto de la serie temporal</dd><dt>Operación</dt><dd>Inferencia con un modelo preentrenado</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="method-column"><h3><span class="identity-line llr-line" aria-hidden="true"></span>LLR de Palacios</h3><dl><dt>Entrada</dt><dd>Datos y variables del ajuste local</dd><dt>Operación</dt><dd>Regresión lineal local sobre anomalías</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="common-condition">Se mantienen las mismas celdas y fechas al realizar una comparación pareada.</div>
+</div><div class="lab-source">Ejemplo de composición · Se sintetizan los enfoques descritos en el repositorio.<br>El detalle de entradas y protocolo se incorporará con las referencias del experimento.</div>
+```
+
+## Se comparan las series sobre el mismo eje {.lab-slide .palette-scientific data-background-color="#FAFBFC" #series-scientific}
+
+```{=html}
+<div class="lab-label">Científica · 3/3 · Resultado principal</div>
+<div class="lab-body lab-grid result-grid"><div><svg viewBox="0 0 806 476" role="img" aria-label="Serie temporal de seis días con observaciones, TimesFM y LLR; datos simulados sin valor de evaluación científica."><line class="grid-line" x1="88" x2="766" y1="350" y2="350"/><text x="72" y="358" text-anchor="end">12</text><line class="grid-line" x1="88" x2="766" y1="258" y2="258"/><text x="72" y="266" text-anchor="end">16</text><line class="grid-line" x1="88" x2="766" y1="166" y2="166"/><text x="72" y="174" text-anchor="end">20</text><line class="grid-line" x1="88" x2="766" y1="74" y2="74"/><text x="72" y="82" text-anchor="end">24</text><path class="axis" fill="none" d="M88 62 V350 H766"/><text transform="translate(28 210) rotate(-90)" text-anchor="middle">Td (°C)</text><text x="100" y="382" text-anchor="middle">1</text><text x="230" y="382" text-anchor="middle">2</text><text x="360" y="382" text-anchor="middle">3</text><text x="490" y="382" text-anchor="middle">4</text><text x="620" y="382" text-anchor="middle">5</text><text x="750" y="382" text-anchor="middle">6</text><text x="427" y="416" text-anchor="middle">Día (simulado)</text><polyline class="observed" points="100,258.0 230,235.0 360,212.0 490,235.0 620,189.0 750,212.0"/><polyline class="timesfm" points="100,269.5 230,223.5 360,216.6 490,225.8 620,198.2 750,195.9"/><circle class="timesfm-marker" cx="100" cy="269.5" r="6"/><circle class="timesfm-marker" cx="230" cy="223.5" r="6"/><circle class="timesfm-marker" cx="360" cy="216.6" r="6"/><circle class="timesfm-marker" cx="490" cy="225.8" r="6"/><circle class="timesfm-marker" cx="620" cy="198.2" r="6"/><circle class="timesfm-marker" cx="750" cy="195.9" r="6"/><polyline class="llr" points="100,246.5 230,251.1 360,200.5 490,228.1 620,193.6 750,221.2"/><rect class="llr-marker" x="94" y="240.5" width="12" height="12"/><rect class="llr-marker" x="224" y="245.1" width="12" height="12"/><rect class="llr-marker" x="354" y="194.5" width="12" height="12"/><rect class="llr-marker" x="484" y="222.1" width="12" height="12"/><rect class="llr-marker" x="614" y="187.6" width="12" height="12"/><rect class="llr-marker" x="744" y="215.2" width="12" height="12"/><line class="timesfm" x1="94" x2="138" y1="457" y2="457"/><text x="148" y="465">TimesFM</text><circle class="timesfm-marker" cx="116" cy="457" r="6"/><line class="llr" x1="322" x2="366" y1="457" y2="457"/><text x="376" y="465">LLR</text><rect class="llr-marker" x="338" y="451" width="12" height="12"/><line class="observed" x1="510" x2="554" y1="457" y2="457"/><text x="564" y="465">Observaciones</text></svg></div><div class="result-copy"><h3>Datos simulados</h3><p>Se conserva el mismo ejemplo bajo las siete paletas.</p><p>Se distinguen los modelos mediante color, trazo y marcador.</p><p class="minor">No se infiere el desempeño de los métodos.</p></div></div>
+<div class="lab-source">Datos simulados · Seis días · Sin evaluación de RMSE ni comparación de desempeño.<br>La leyenda, las unidades y la escala se mantienen constantes.</div>
+```
+
+## TimesFM en el proyecto TDEW {.lab-slide .palette-ocean data-background-color="#F7FBFA" #portada-ocean}
+
+```{=html}
+<div class="lab-label">Océano · 1/3 · Portada</div>
+<div class="lab-body lab-grid cover-grid">
+  <div class="cover-copy"><h3>Series temporales<br>para estimar<br>el punto de rocío</h3><p class="subtitle">Comparación con la regresión<br>lineal local de Palacios</p><p class="minor">Se propone un diseño para una exposición<br>de 15–20 minutos.</p></div>
+  <div><svg viewBox="0 0 448 400" role="img" aria-label="Motivo abstracto de dos series temporales, sin datos científicos."><path class="grid-line" fill="none" d="M24 80 H424 M24 180 H424 M24 280 H424"/><path class="timesfm" d="M24 254 L94 194 L164 224 L234 132 L304 154 L374 84 L424 114"/><path class="llr" d="M24 274 L94 214 L164 204 L234 174 L304 134 L374 144 L424 94"/><circle class="timesfm-marker" cx="234" cy="132" r="7"/><rect class="llr-marker" x="227" y="167" width="14" height="14"/></svg></div>
+</div><div class="lab-source">Muestra de portada · Motivo abstracto, sin resultados medidos.<br>Se incorporará la autoría al desarrollar la presentación.</div>
+```
+
+## Se comparan dos enfoques sobre una tarea común {.lab-slide .palette-ocean data-background-color="#F7FBFA" #metodos-ocean}
+
+```{=html}
+<div class="lab-label">Océano · 2/3 · Comparación de métodos</div>
+<div class="lab-body lab-grid method-grid">
+  <div class="method-column"><h3><span class="identity-line" aria-hidden="true"></span>TimesFM</h3><dl><dt>Entrada</dt><dd>Contexto de la serie temporal</dd><dt>Operación</dt><dd>Inferencia con un modelo preentrenado</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="method-column"><h3><span class="identity-line llr-line" aria-hidden="true"></span>LLR de Palacios</h3><dl><dt>Entrada</dt><dd>Datos y variables del ajuste local</dd><dt>Operación</dt><dd>Regresión lineal local sobre anomalías</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="common-condition">Se mantienen las mismas celdas y fechas al realizar una comparación pareada.</div>
+</div><div class="lab-source">Ejemplo de composición · Se sintetizan los enfoques descritos en el repositorio.<br>El detalle de entradas y protocolo se incorporará con las referencias del experimento.</div>
+```
+
+## Se comparan las series sobre el mismo eje {.lab-slide .palette-ocean data-background-color="#F7FBFA" #series-ocean}
+
+```{=html}
+<div class="lab-label">Océano · 3/3 · Resultado principal</div>
+<div class="lab-body lab-grid result-grid"><div><svg viewBox="0 0 806 476" role="img" aria-label="Serie temporal de seis días con observaciones, TimesFM y LLR; datos simulados sin valor de evaluación científica."><line class="grid-line" x1="88" x2="766" y1="350" y2="350"/><text x="72" y="358" text-anchor="end">12</text><line class="grid-line" x1="88" x2="766" y1="258" y2="258"/><text x="72" y="266" text-anchor="end">16</text><line class="grid-line" x1="88" x2="766" y1="166" y2="166"/><text x="72" y="174" text-anchor="end">20</text><line class="grid-line" x1="88" x2="766" y1="74" y2="74"/><text x="72" y="82" text-anchor="end">24</text><path class="axis" fill="none" d="M88 62 V350 H766"/><text transform="translate(28 210) rotate(-90)" text-anchor="middle">Td (°C)</text><text x="100" y="382" text-anchor="middle">1</text><text x="230" y="382" text-anchor="middle">2</text><text x="360" y="382" text-anchor="middle">3</text><text x="490" y="382" text-anchor="middle">4</text><text x="620" y="382" text-anchor="middle">5</text><text x="750" y="382" text-anchor="middle">6</text><text x="427" y="416" text-anchor="middle">Día (simulado)</text><polyline class="observed" points="100,258.0 230,235.0 360,212.0 490,235.0 620,189.0 750,212.0"/><polyline class="timesfm" points="100,269.5 230,223.5 360,216.6 490,225.8 620,198.2 750,195.9"/><circle class="timesfm-marker" cx="100" cy="269.5" r="6"/><circle class="timesfm-marker" cx="230" cy="223.5" r="6"/><circle class="timesfm-marker" cx="360" cy="216.6" r="6"/><circle class="timesfm-marker" cx="490" cy="225.8" r="6"/><circle class="timesfm-marker" cx="620" cy="198.2" r="6"/><circle class="timesfm-marker" cx="750" cy="195.9" r="6"/><polyline class="llr" points="100,246.5 230,251.1 360,200.5 490,228.1 620,193.6 750,221.2"/><rect class="llr-marker" x="94" y="240.5" width="12" height="12"/><rect class="llr-marker" x="224" y="245.1" width="12" height="12"/><rect class="llr-marker" x="354" y="194.5" width="12" height="12"/><rect class="llr-marker" x="484" y="222.1" width="12" height="12"/><rect class="llr-marker" x="614" y="187.6" width="12" height="12"/><rect class="llr-marker" x="744" y="215.2" width="12" height="12"/><line class="timesfm" x1="94" x2="138" y1="457" y2="457"/><text x="148" y="465">TimesFM</text><circle class="timesfm-marker" cx="116" cy="457" r="6"/><line class="llr" x1="322" x2="366" y1="457" y2="457"/><text x="376" y="465">LLR</text><rect class="llr-marker" x="338" y="451" width="12" height="12"/><line class="observed" x1="510" x2="554" y1="457" y2="457"/><text x="564" y="465">Observaciones</text></svg></div><div class="result-copy"><h3>Datos simulados</h3><p>Se conserva el mismo ejemplo bajo las siete paletas.</p><p>Se distinguen los modelos mediante color, trazo y marcador.</p><p class="minor">No se infiere el desempeño de los métodos.</p></div></div>
+<div class="lab-source">Datos simulados · Seis días · Sin evaluación de RMSE ni comparación de desempeño.<br>La leyenda, las unidades y la escala se mantienen constantes.</div>
+```
+
+## TimesFM en el proyecto TDEW {.lab-slide .palette-andes data-background-color="#FAFAF6" #portada-andes}
+
+```{=html}
+<div class="lab-label">Andes · 1/3 · Portada</div>
+<div class="lab-body lab-grid cover-grid">
+  <div class="cover-copy"><h3>Series temporales<br>para estimar<br>el punto de rocío</h3><p class="subtitle">Comparación con la regresión<br>lineal local de Palacios</p><p class="minor">Se propone un diseño para una exposición<br>de 15–20 minutos.</p></div>
+  <div><svg viewBox="0 0 448 400" role="img" aria-label="Motivo abstracto de dos series temporales, sin datos científicos."><path class="grid-line" fill="none" d="M24 80 H424 M24 180 H424 M24 280 H424"/><path class="timesfm" d="M24 254 L94 194 L164 224 L234 132 L304 154 L374 84 L424 114"/><path class="llr" d="M24 274 L94 214 L164 204 L234 174 L304 134 L374 144 L424 94"/><circle class="timesfm-marker" cx="234" cy="132" r="7"/><rect class="llr-marker" x="227" y="167" width="14" height="14"/></svg></div>
+</div><div class="lab-source">Muestra de portada · Motivo abstracto, sin resultados medidos.<br>Se incorporará la autoría al desarrollar la presentación.</div>
+```
+
+## Se comparan dos enfoques sobre una tarea común {.lab-slide .palette-andes data-background-color="#FAFAF6" #metodos-andes}
+
+```{=html}
+<div class="lab-label">Andes · 2/3 · Comparación de métodos</div>
+<div class="lab-body lab-grid method-grid">
+  <div class="method-column"><h3><span class="identity-line" aria-hidden="true"></span>TimesFM</h3><dl><dt>Entrada</dt><dd>Contexto de la serie temporal</dd><dt>Operación</dt><dd>Inferencia con un modelo preentrenado</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="method-column"><h3><span class="identity-line llr-line" aria-hidden="true"></span>LLR de Palacios</h3><dl><dt>Entrada</dt><dd>Datos y variables del ajuste local</dd><dt>Operación</dt><dd>Regresión lineal local sobre anomalías</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="common-condition">Se mantienen las mismas celdas y fechas al realizar una comparación pareada.</div>
+</div><div class="lab-source">Ejemplo de composición · Se sintetizan los enfoques descritos en el repositorio.<br>El detalle de entradas y protocolo se incorporará con las referencias del experimento.</div>
+```
+
+## Se comparan las series sobre el mismo eje {.lab-slide .palette-andes data-background-color="#FAFAF6" #series-andes}
+
+```{=html}
+<div class="lab-label">Andes · 3/3 · Resultado principal</div>
+<div class="lab-body lab-grid result-grid"><div><svg viewBox="0 0 806 476" role="img" aria-label="Serie temporal de seis días con observaciones, TimesFM y LLR; datos simulados sin valor de evaluación científica."><line class="grid-line" x1="88" x2="766" y1="350" y2="350"/><text x="72" y="358" text-anchor="end">12</text><line class="grid-line" x1="88" x2="766" y1="258" y2="258"/><text x="72" y="266" text-anchor="end">16</text><line class="grid-line" x1="88" x2="766" y1="166" y2="166"/><text x="72" y="174" text-anchor="end">20</text><line class="grid-line" x1="88" x2="766" y1="74" y2="74"/><text x="72" y="82" text-anchor="end">24</text><path class="axis" fill="none" d="M88 62 V350 H766"/><text transform="translate(28 210) rotate(-90)" text-anchor="middle">Td (°C)</text><text x="100" y="382" text-anchor="middle">1</text><text x="230" y="382" text-anchor="middle">2</text><text x="360" y="382" text-anchor="middle">3</text><text x="490" y="382" text-anchor="middle">4</text><text x="620" y="382" text-anchor="middle">5</text><text x="750" y="382" text-anchor="middle">6</text><text x="427" y="416" text-anchor="middle">Día (simulado)</text><polyline class="observed" points="100,258.0 230,235.0 360,212.0 490,235.0 620,189.0 750,212.0"/><polyline class="timesfm" points="100,269.5 230,223.5 360,216.6 490,225.8 620,198.2 750,195.9"/><circle class="timesfm-marker" cx="100" cy="269.5" r="6"/><circle class="timesfm-marker" cx="230" cy="223.5" r="6"/><circle class="timesfm-marker" cx="360" cy="216.6" r="6"/><circle class="timesfm-marker" cx="490" cy="225.8" r="6"/><circle class="timesfm-marker" cx="620" cy="198.2" r="6"/><circle class="timesfm-marker" cx="750" cy="195.9" r="6"/><polyline class="llr" points="100,246.5 230,251.1 360,200.5 490,228.1 620,193.6 750,221.2"/><rect class="llr-marker" x="94" y="240.5" width="12" height="12"/><rect class="llr-marker" x="224" y="245.1" width="12" height="12"/><rect class="llr-marker" x="354" y="194.5" width="12" height="12"/><rect class="llr-marker" x="484" y="222.1" width="12" height="12"/><rect class="llr-marker" x="614" y="187.6" width="12" height="12"/><rect class="llr-marker" x="744" y="215.2" width="12" height="12"/><line class="timesfm" x1="94" x2="138" y1="457" y2="457"/><text x="148" y="465">TimesFM</text><circle class="timesfm-marker" cx="116" cy="457" r="6"/><line class="llr" x1="322" x2="366" y1="457" y2="457"/><text x="376" y="465">LLR</text><rect class="llr-marker" x="338" y="451" width="12" height="12"/><line class="observed" x1="510" x2="554" y1="457" y2="457"/><text x="564" y="465">Observaciones</text></svg></div><div class="result-copy"><h3>Datos simulados</h3><p>Se conserva el mismo ejemplo bajo las siete paletas.</p><p>Se distinguen los modelos mediante color, trazo y marcador.</p><p class="minor">No se infiere el desempeño de los métodos.</p></div></div>
+<div class="lab-source">Datos simulados · Seis días · Sin evaluación de RMSE ni comparación de desempeño.<br>La leyenda, las unidades y la escala se mantienen constantes.</div>
+```
+
+## TimesFM en el proyecto TDEW {.lab-slide .palette-garnet data-background-color="#FFFAF8" #portada-garnet}
+
+```{=html}
+<div class="lab-label">Granate · 1/3 · Portada</div>
+<div class="lab-body lab-grid cover-grid">
+  <div class="cover-copy"><h3>Series temporales<br>para estimar<br>el punto de rocío</h3><p class="subtitle">Comparación con la regresión<br>lineal local de Palacios</p><p class="minor">Se propone un diseño para una exposición<br>de 15–20 minutos.</p></div>
+  <div><svg viewBox="0 0 448 400" role="img" aria-label="Motivo abstracto de dos series temporales, sin datos científicos."><path class="grid-line" fill="none" d="M24 80 H424 M24 180 H424 M24 280 H424"/><path class="timesfm" d="M24 254 L94 194 L164 224 L234 132 L304 154 L374 84 L424 114"/><path class="llr" d="M24 274 L94 214 L164 204 L234 174 L304 134 L374 144 L424 94"/><circle class="timesfm-marker" cx="234" cy="132" r="7"/><rect class="llr-marker" x="227" y="167" width="14" height="14"/></svg></div>
+</div><div class="lab-source">Muestra de portada · Motivo abstracto, sin resultados medidos.<br>Se incorporará la autoría al desarrollar la presentación.</div>
+```
+
+## Se comparan dos enfoques sobre una tarea común {.lab-slide .palette-garnet data-background-color="#FFFAF8" #metodos-garnet}
+
+```{=html}
+<div class="lab-label">Granate · 2/3 · Comparación de métodos</div>
+<div class="lab-body lab-grid method-grid">
+  <div class="method-column"><h3><span class="identity-line" aria-hidden="true"></span>TimesFM</h3><dl><dt>Entrada</dt><dd>Contexto de la serie temporal</dd><dt>Operación</dt><dd>Inferencia con un modelo preentrenado</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="method-column"><h3><span class="identity-line llr-line" aria-hidden="true"></span>LLR de Palacios</h3><dl><dt>Entrada</dt><dd>Datos y variables del ajuste local</dd><dt>Operación</dt><dd>Regresión lineal local sobre anomalías</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="common-condition">Se mantienen las mismas celdas y fechas al realizar una comparación pareada.</div>
+</div><div class="lab-source">Ejemplo de composición · Se sintetizan los enfoques descritos en el repositorio.<br>El detalle de entradas y protocolo se incorporará con las referencias del experimento.</div>
+```
+
+## Se comparan las series sobre el mismo eje {.lab-slide .palette-garnet data-background-color="#FFFAF8" #series-garnet}
+
+```{=html}
+<div class="lab-label">Granate · 3/3 · Resultado principal</div>
+<div class="lab-body lab-grid result-grid"><div><svg viewBox="0 0 806 476" role="img" aria-label="Serie temporal de seis días con observaciones, TimesFM y LLR; datos simulados sin valor de evaluación científica."><line class="grid-line" x1="88" x2="766" y1="350" y2="350"/><text x="72" y="358" text-anchor="end">12</text><line class="grid-line" x1="88" x2="766" y1="258" y2="258"/><text x="72" y="266" text-anchor="end">16</text><line class="grid-line" x1="88" x2="766" y1="166" y2="166"/><text x="72" y="174" text-anchor="end">20</text><line class="grid-line" x1="88" x2="766" y1="74" y2="74"/><text x="72" y="82" text-anchor="end">24</text><path class="axis" fill="none" d="M88 62 V350 H766"/><text transform="translate(28 210) rotate(-90)" text-anchor="middle">Td (°C)</text><text x="100" y="382" text-anchor="middle">1</text><text x="230" y="382" text-anchor="middle">2</text><text x="360" y="382" text-anchor="middle">3</text><text x="490" y="382" text-anchor="middle">4</text><text x="620" y="382" text-anchor="middle">5</text><text x="750" y="382" text-anchor="middle">6</text><text x="427" y="416" text-anchor="middle">Día (simulado)</text><polyline class="observed" points="100,258.0 230,235.0 360,212.0 490,235.0 620,189.0 750,212.0"/><polyline class="timesfm" points="100,269.5 230,223.5 360,216.6 490,225.8 620,198.2 750,195.9"/><circle class="timesfm-marker" cx="100" cy="269.5" r="6"/><circle class="timesfm-marker" cx="230" cy="223.5" r="6"/><circle class="timesfm-marker" cx="360" cy="216.6" r="6"/><circle class="timesfm-marker" cx="490" cy="225.8" r="6"/><circle class="timesfm-marker" cx="620" cy="198.2" r="6"/><circle class="timesfm-marker" cx="750" cy="195.9" r="6"/><polyline class="llr" points="100,246.5 230,251.1 360,200.5 490,228.1 620,193.6 750,221.2"/><rect class="llr-marker" x="94" y="240.5" width="12" height="12"/><rect class="llr-marker" x="224" y="245.1" width="12" height="12"/><rect class="llr-marker" x="354" y="194.5" width="12" height="12"/><rect class="llr-marker" x="484" y="222.1" width="12" height="12"/><rect class="llr-marker" x="614" y="187.6" width="12" height="12"/><rect class="llr-marker" x="744" y="215.2" width="12" height="12"/><line class="timesfm" x1="94" x2="138" y1="457" y2="457"/><text x="148" y="465">TimesFM</text><circle class="timesfm-marker" cx="116" cy="457" r="6"/><line class="llr" x1="322" x2="366" y1="457" y2="457"/><text x="376" y="465">LLR</text><rect class="llr-marker" x="338" y="451" width="12" height="12"/><line class="observed" x1="510" x2="554" y1="457" y2="457"/><text x="564" y="465">Observaciones</text></svg></div><div class="result-copy"><h3>Datos simulados</h3><p>Se conserva el mismo ejemplo bajo las siete paletas.</p><p>Se distinguen los modelos mediante color, trazo y marcador.</p><p class="minor">No se infiere el desempeño de los métodos.</p></div></div>
+<div class="lab-source">Datos simulados · Seis días · Sin evaluación de RMSE ni comparación de desempeño.<br>La leyenda, las unidades y la escala se mantienen constantes.</div>
+```
+
+## TimesFM en el proyecto TDEW {.lab-slide .palette-night data-background-color="#111827" #portada-night}
+
+```{=html}
+<div class="lab-label">Nocturna · 1/3 · Portada</div>
+<div class="lab-body lab-grid cover-grid">
+  <div class="cover-copy"><h3>Series temporales<br>para estimar<br>el punto de rocío</h3><p class="subtitle">Comparación con la regresión<br>lineal local de Palacios</p><p class="minor">Se propone un diseño para una exposición<br>de 15–20 minutos.</p></div>
+  <div><svg viewBox="0 0 448 400" role="img" aria-label="Motivo abstracto de dos series temporales, sin datos científicos."><path class="grid-line" fill="none" d="M24 80 H424 M24 180 H424 M24 280 H424"/><path class="timesfm" d="M24 254 L94 194 L164 224 L234 132 L304 154 L374 84 L424 114"/><path class="llr" d="M24 274 L94 214 L164 204 L234 174 L304 134 L374 144 L424 94"/><circle class="timesfm-marker" cx="234" cy="132" r="7"/><rect class="llr-marker" x="227" y="167" width="14" height="14"/></svg></div>
+</div><div class="lab-source">Muestra de portada · Motivo abstracto, sin resultados medidos.<br>Se incorporará la autoría al desarrollar la presentación.</div>
+```
+
+## Se comparan dos enfoques sobre una tarea común {.lab-slide .palette-night data-background-color="#111827" #metodos-night}
+
+```{=html}
+<div class="lab-label">Nocturna · 2/3 · Comparación de métodos</div>
+<div class="lab-body lab-grid method-grid">
+  <div class="method-column"><h3><span class="identity-line" aria-hidden="true"></span>TimesFM</h3><dl><dt>Entrada</dt><dd>Contexto de la serie temporal</dd><dt>Operación</dt><dd>Inferencia con un modelo preentrenado</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="method-column"><h3><span class="identity-line llr-line" aria-hidden="true"></span>LLR de Palacios</h3><dl><dt>Entrada</dt><dd>Datos y variables del ajuste local</dd><dt>Operación</dt><dd>Regresión lineal local sobre anomalías</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="common-condition">Se mantienen las mismas celdas y fechas al realizar una comparación pareada.</div>
+</div><div class="lab-source">Ejemplo de composición · Se sintetizan los enfoques descritos en el repositorio.<br>El detalle de entradas y protocolo se incorporará con las referencias del experimento.</div>
+```
+
+## Se comparan las series sobre el mismo eje {.lab-slide .palette-night data-background-color="#111827" #series-night}
+
+```{=html}
+<div class="lab-label">Nocturna · 3/3 · Resultado principal</div>
+<div class="lab-body lab-grid result-grid"><div><svg viewBox="0 0 806 476" role="img" aria-label="Serie temporal de seis días con observaciones, TimesFM y LLR; datos simulados sin valor de evaluación científica."><line class="grid-line" x1="88" x2="766" y1="350" y2="350"/><text x="72" y="358" text-anchor="end">12</text><line class="grid-line" x1="88" x2="766" y1="258" y2="258"/><text x="72" y="266" text-anchor="end">16</text><line class="grid-line" x1="88" x2="766" y1="166" y2="166"/><text x="72" y="174" text-anchor="end">20</text><line class="grid-line" x1="88" x2="766" y1="74" y2="74"/><text x="72" y="82" text-anchor="end">24</text><path class="axis" fill="none" d="M88 62 V350 H766"/><text transform="translate(28 210) rotate(-90)" text-anchor="middle">Td (°C)</text><text x="100" y="382" text-anchor="middle">1</text><text x="230" y="382" text-anchor="middle">2</text><text x="360" y="382" text-anchor="middle">3</text><text x="490" y="382" text-anchor="middle">4</text><text x="620" y="382" text-anchor="middle">5</text><text x="750" y="382" text-anchor="middle">6</text><text x="427" y="416" text-anchor="middle">Día (simulado)</text><polyline class="observed" points="100,258.0 230,235.0 360,212.0 490,235.0 620,189.0 750,212.0"/><polyline class="timesfm" points="100,269.5 230,223.5 360,216.6 490,225.8 620,198.2 750,195.9"/><circle class="timesfm-marker" cx="100" cy="269.5" r="6"/><circle class="timesfm-marker" cx="230" cy="223.5" r="6"/><circle class="timesfm-marker" cx="360" cy="216.6" r="6"/><circle class="timesfm-marker" cx="490" cy="225.8" r="6"/><circle class="timesfm-marker" cx="620" cy="198.2" r="6"/><circle class="timesfm-marker" cx="750" cy="195.9" r="6"/><polyline class="llr" points="100,246.5 230,251.1 360,200.5 490,228.1 620,193.6 750,221.2"/><rect class="llr-marker" x="94" y="240.5" width="12" height="12"/><rect class="llr-marker" x="224" y="245.1" width="12" height="12"/><rect class="llr-marker" x="354" y="194.5" width="12" height="12"/><rect class="llr-marker" x="484" y="222.1" width="12" height="12"/><rect class="llr-marker" x="614" y="187.6" width="12" height="12"/><rect class="llr-marker" x="744" y="215.2" width="12" height="12"/><line class="timesfm" x1="94" x2="138" y1="457" y2="457"/><text x="148" y="465">TimesFM</text><circle class="timesfm-marker" cx="116" cy="457" r="6"/><line class="llr" x1="322" x2="366" y1="457" y2="457"/><text x="376" y="465">LLR</text><rect class="llr-marker" x="338" y="451" width="12" height="12"/><line class="observed" x1="510" x2="554" y1="457" y2="457"/><text x="564" y="465">Observaciones</text></svg></div><div class="result-copy"><h3>Datos simulados</h3><p>Se conserva el mismo ejemplo bajo las siete paletas.</p><p>Se distinguen los modelos mediante color, trazo y marcador.</p><p class="minor">No se infiere el desempeño de los métodos.</p></div></div>
+<div class="lab-source">Datos simulados · Seis días · Sin evaluación de RMSE ni comparación de desempeño.<br>La leyenda, las unidades y la escala se mantienen constantes.</div>
+```
+
+## TimesFM en el proyecto TDEW {.lab-slide .palette-volcanica data-background-color="#19140F" #portada-volcanica}
+
+```{=html}
+<div class="lab-label">Volcánica · 1/3 · Portada</div>
+<div class="lab-body lab-grid cover-grid">
+  <div class="cover-copy"><h3>Series temporales<br>para estimar<br>el punto de rocío</h3><p class="subtitle">Comparación con la regresión<br>lineal local de Palacios</p><p class="minor">Se propone un diseño para una exposición<br>de 15–20 minutos.</p></div>
+  <div><svg viewBox="0 0 448 400" role="img" aria-label="Motivo abstracto de dos series temporales, sin datos científicos."><path class="grid-line" fill="none" d="M24 80 H424 M24 180 H424 M24 280 H424"/><path class="timesfm" d="M24 254 L94 194 L164 224 L234 132 L304 154 L374 84 L424 114"/><path class="llr" d="M24 274 L94 214 L164 204 L234 174 L304 134 L374 144 L424 94"/><circle class="timesfm-marker" cx="234" cy="132" r="7"/><rect class="llr-marker" x="227" y="167" width="14" height="14"/></svg></div>
+</div><div class="lab-source">Muestra de portada · Motivo abstracto, sin resultados medidos.<br>Se incorporará la autoría al desarrollar la presentación.</div>
+```
+
+## Se comparan dos enfoques sobre una tarea común {.lab-slide .palette-volcanica data-background-color="#19140F" #metodos-volcanica}
+
+```{=html}
+<div class="lab-label">Volcánica · 2/3 · Comparación de métodos</div>
+<div class="lab-body lab-grid method-grid">
+  <div class="method-column"><h3><span class="identity-line" aria-hidden="true"></span>TimesFM</h3><dl><dt>Entrada</dt><dd>Contexto de la serie temporal</dd><dt>Operación</dt><dd>Inferencia con un modelo preentrenado</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="method-column"><h3><span class="identity-line llr-line" aria-hidden="true"></span>LLR de Palacios</h3><dl><dt>Entrada</dt><dd>Datos y variables del ajuste local</dd><dt>Operación</dt><dd>Regresión lineal local sobre anomalías</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="common-condition">Se mantienen las mismas celdas y fechas al realizar una comparación pareada.</div>
+</div><div class="lab-source">Ejemplo de composición · Se sintetizan los enfoques descritos en el repositorio.<br>El detalle de entradas y protocolo se incorporará con las referencias del experimento.</div>
+```
+
+## Se comparan las series sobre el mismo eje {.lab-slide .palette-volcanica data-background-color="#19140F" #series-volcanica}
+
+```{=html}
+<div class="lab-label">Volcánica · 3/3 · Resultado principal</div>
+<div class="lab-body lab-grid result-grid"><div><svg viewBox="0 0 806 476" role="img" aria-label="Serie temporal de seis días con observaciones, TimesFM y LLR; datos simulados sin valor de evaluación científica."><line class="grid-line" x1="88" x2="766" y1="350" y2="350"/><text x="72" y="358" text-anchor="end">12</text><line class="grid-line" x1="88" x2="766" y1="258" y2="258"/><text x="72" y="266" text-anchor="end">16</text><line class="grid-line" x1="88" x2="766" y1="166" y2="166"/><text x="72" y="174" text-anchor="end">20</text><line class="grid-line" x1="88" x2="766" y1="74" y2="74"/><text x="72" y="82" text-anchor="end">24</text><path class="axis" fill="none" d="M88 62 V350 H766"/><text transform="translate(28 210) rotate(-90)" text-anchor="middle">Td (°C)</text><text x="100" y="382" text-anchor="middle">1</text><text x="230" y="382" text-anchor="middle">2</text><text x="360" y="382" text-anchor="middle">3</text><text x="490" y="382" text-anchor="middle">4</text><text x="620" y="382" text-anchor="middle">5</text><text x="750" y="382" text-anchor="middle">6</text><text x="427" y="416" text-anchor="middle">Día (simulado)</text><polyline class="observed" points="100,258.0 230,235.0 360,212.0 490,235.0 620,189.0 750,212.0"/><polyline class="timesfm" points="100,269.5 230,223.5 360,216.6 490,225.8 620,198.2 750,195.9"/><circle class="timesfm-marker" cx="100" cy="269.5" r="6"/><circle class="timesfm-marker" cx="230" cy="223.5" r="6"/><circle class="timesfm-marker" cx="360" cy="216.6" r="6"/><circle class="timesfm-marker" cx="490" cy="225.8" r="6"/><circle class="timesfm-marker" cx="620" cy="198.2" r="6"/><circle class="timesfm-marker" cx="750" cy="195.9" r="6"/><polyline class="llr" points="100,246.5 230,251.1 360,200.5 490,228.1 620,193.6 750,221.2"/><rect class="llr-marker" x="94" y="240.5" width="12" height="12"/><rect class="llr-marker" x="224" y="245.1" width="12" height="12"/><rect class="llr-marker" x="354" y="194.5" width="12" height="12"/><rect class="llr-marker" x="484" y="222.1" width="12" height="12"/><rect class="llr-marker" x="614" y="187.6" width="12" height="12"/><rect class="llr-marker" x="744" y="215.2" width="12" height="12"/><line class="timesfm" x1="94" x2="138" y1="457" y2="457"/><text x="148" y="465">TimesFM</text><circle class="timesfm-marker" cx="116" cy="457" r="6"/><line class="llr" x1="322" x2="366" y1="457" y2="457"/><text x="376" y="465">LLR</text><rect class="llr-marker" x="338" y="451" width="12" height="12"/><line class="observed" x1="510" x2="554" y1="457" y2="457"/><text x="564" y="465">Observaciones</text></svg></div><div class="result-copy"><h3>Datos simulados</h3><p>Se conserva el mismo ejemplo bajo las siete paletas.</p><p>Se distinguen los modelos mediante color, trazo y marcador.</p><p class="minor">No se infiere el desempeño de los métodos.</p></div></div>
+<div class="lab-source">Datos simulados · Seis días · Sin evaluación de RMSE ni comparación de desempeño.<br>La leyenda, las unidades y la escala se mantienen constantes.</div>
+```
+
+## TimesFM en el proyecto TDEW {.lab-slide .palette-orquidea data-background-color="#FAF7F2" #portada-orquidea}
+
+```{=html}
+<div class="lab-label">Orquídea · 1/3 · Portada</div>
+<div class="lab-body lab-grid cover-grid">
+  <div class="cover-copy"><h3>Series temporales<br>para estimar<br>el punto de rocío</h3><p class="subtitle">Comparación con la regresión<br>lineal local de Palacios</p><p class="minor">Se propone un diseño para una exposición<br>de 15–20 minutos.</p></div>
+  <div><svg viewBox="0 0 448 400" role="img" aria-label="Motivo abstracto de dos series temporales, sin datos científicos."><path class="grid-line" fill="none" d="M24 80 H424 M24 180 H424 M24 280 H424"/><path class="timesfm" d="M24 254 L94 194 L164 224 L234 132 L304 154 L374 84 L424 114"/><path class="llr" d="M24 274 L94 214 L164 204 L234 174 L304 134 L374 144 L424 94"/><circle class="timesfm-marker" cx="234" cy="132" r="7"/><rect class="llr-marker" x="227" y="167" width="14" height="14"/></svg></div>
+</div><div class="lab-source">Muestra de portada · Motivo abstracto, sin resultados medidos.<br>Se incorporará la autoría al desarrollar la presentación.</div>
+```
+
+## Se comparan dos enfoques sobre una tarea común {.lab-slide .palette-orquidea data-background-color="#FAF7F2" #metodos-orquidea}
+
+```{=html}
+<div class="lab-label">Orquídea · 2/3 · Comparación de métodos</div>
+<div class="lab-body lab-grid method-grid">
+  <div class="method-column"><h3><span class="identity-line" aria-hidden="true"></span>TimesFM</h3><dl><dt>Entrada</dt><dd>Contexto de la serie temporal</dd><dt>Operación</dt><dd>Inferencia con un modelo preentrenado</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="method-column"><h3><span class="identity-line llr-line" aria-hidden="true"></span>LLR de Palacios</h3><dl><dt>Entrada</dt><dd>Datos y variables del ajuste local</dd><dt>Operación</dt><dd>Regresión lineal local sobre anomalías</dd><dt>Salida</dt><dd>Estimación de Td</dd></dl></div>
+  <div class="common-condition">Se mantienen las mismas celdas y fechas al realizar una comparación pareada.</div>
+</div><div class="lab-source">Ejemplo de composición · Se sintetizan los enfoques descritos en el repositorio.<br>El detalle de entradas y protocolo se incorporará con las referencias del experimento.</div>
+```
+
+## Se comparan las series sobre el mismo eje {.lab-slide .palette-orquidea data-background-color="#FAF7F2" #series-orquidea}
+
+```{=html}
+<div class="lab-label">Orquídea · 3/3 · Resultado principal</div>
+<div class="lab-body lab-grid result-grid"><div><svg viewBox="0 0 806 476" role="img" aria-label="Serie temporal de seis días con observaciones, TimesFM y LLR; datos simulados sin valor de evaluación científica."><line class="grid-line" x1="88" x2="766" y1="350" y2="350"/><text x="72" y="358" text-anchor="end">12</text><line class="grid-line" x1="88" x2="766" y1="258" y2="258"/><text x="72" y="266" text-anchor="end">16</text><line class="grid-line" x1="88" x2="766" y1="166" y2="166"/><text x="72" y="174" text-anchor="end">20</text><line class="grid-line" x1="88" x2="766" y1="74" y2="74"/><text x="72" y="82" text-anchor="end">24</text><path class="axis" fill="none" d="M88 62 V350 H766"/><text transform="translate(28 210) rotate(-90)" text-anchor="middle">Td (°C)</text><text x="100" y="382" text-anchor="middle">1</text><text x="230" y="382" text-anchor="middle">2</text><text x="360" y="382" text-anchor="middle">3</text><text x="490" y="382" text-anchor="middle">4</text><text x="620" y="382" text-anchor="middle">5</text><text x="750" y="382" text-anchor="middle">6</text><text x="427" y="416" text-anchor="middle">Día (simulado)</text><polyline class="observed" points="100,258.0 230,235.0 360,212.0 490,235.0 620,189.0 750,212.0"/><polyline class="timesfm" points="100,269.5 230,223.5 360,216.6 490,225.8 620,198.2 750,195.9"/><circle class="timesfm-marker" cx="100" cy="269.5" r="6"/><circle class="timesfm-marker" cx="230" cy="223.5" r="6"/><circle class="timesfm-marker" cx="360" cy="216.6" r="6"/><circle class="timesfm-marker" cx="490" cy="225.8" r="6"/><circle class="timesfm-marker" cx="620" cy="198.2" r="6"/><circle class="timesfm-marker" cx="750" cy="195.9" r="6"/><polyline class="llr" points="100,246.5 230,251.1 360,200.5 490,228.1 620,193.6 750,221.2"/><rect class="llr-marker" x="94" y="240.5" width="12" height="12"/><rect class="llr-marker" x="224" y="245.1" width="12" height="12"/><rect class="llr-marker" x="354" y="194.5" width="12" height="12"/><rect class="llr-marker" x="484" y="222.1" width="12" height="12"/><rect class="llr-marker" x="614" y="187.6" width="12" height="12"/><rect class="llr-marker" x="744" y="215.2" width="12" height="12"/><line class="timesfm" x1="94" x2="138" y1="457" y2="457"/><text x="148" y="465">TimesFM</text><circle class="timesfm-marker" cx="116" cy="457" r="6"/><line class="llr" x1="322" x2="366" y1="457" y2="457"/><text x="376" y="465">LLR</text><rect class="llr-marker" x="338" y="451" width="12" height="12"/><line class="observed" x1="510" x2="554" y1="457" y2="457"/><text x="564" y="465">Observaciones</text></svg></div><div class="result-copy"><h3>Datos simulados</h3><p>Se conserva el mismo ejemplo bajo las siete paletas.</p><p>Se distinguen los modelos mediante color, trazo y marcador.</p><p class="minor">No se infiere el desempeño de los métodos.</p></div></div>
+<div class="lab-source">Datos simulados · Seis días · Sin evaluación de RMSE ni comparación de desempeño.<br>La leyenda, las unidades y la escala se mantienen constantes.</div>
+```
+
+## Se adoptó Científica para la presentación {.lab-slide .palette-scientific #evaluacion data-background-color="#FAFBFC"}
+
+```{=html}
+<div class="lab-label">TDEW · Científica seleccionada</div>
+<div class="lab-body lab-grid evaluation-grid"><div><h3>Lectura e identificación</h3><ul><li>Se leen títulos, ejes y fuentes.</li><li>Se distinguen los modelos por su trazo y marcador.</li><li>Se comprueba la composición en escala de grises.</li></ul><p>Se descarta una alternativa si dificulta la lectura en las condiciones de exposición.</p></div><div><h3>Valoración de 1 a 5</h3><ul><li>Legibilidad e identificación.</li><li>Preferencia estética.</li><li>Armonía del conjunto.</li><li>Percepción de las figuras sobre el fondo.</li></ul><p>Se adoptó Científica para la presentación; se conserva esta muestra como referencia.</p></div></div>
+<div class="lab-source">Referencias: MIT, sesión 4; Schloss y Palmer (2011). Se documentan las páginas en DESIGN.md.<br>Se requiere una comprobación con el proyector previsto para valorar la lectura en sala.</div>
+```

@@ -1,0 +1,349 @@
+{
+  "checks": [
+    {
+      "comprobacion": "RMSE pooled: raíz de media de errores cuadrados; 6,05 % al redondeo",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll1: 17.027 celdas y 366 días; intersección idéntica",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll1: reducción relativa coincide con effect_sizes",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll2: 17.027 celdas y 731 días; intersección idéntica",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll2: reducción relativa coincide con effect_sizes",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll4: 17.027 celdas y 1461 días; intersección idéntica",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll4: reducción relativa coincide con effect_sizes",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Los cinco niveles suman 17.027 celdas",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "timesfm: RMSE agregado por n, nunca promedio simple de RMSE",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "timesfm: sesgo agregado ponderado",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "tuned: RMSE agregado por n, nunca promedio simple de RMSE",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "tuned: sesgo agregado ponderado",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "climatology: RMSE agregado por n, nunca promedio simple de RMSE",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "climatology: sesgo agregado ponderado",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Cribado: nueve variantes sobre 1.092 celdas",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Brecha mejor–mediana verificada; no se interpreta como corrección del sesgo",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Acuerdo: 2.178.827 × 1.461 valores, sin observación 2017–2020",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Cola timesfm: porcentaje usa celdas-día, no celdas",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Cola palacios: porcentaje usa celdas-día, no celdas",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll1: la fracción de celdas ganadas es pareada sobre las 17.027 celdas",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll2: la fracción de celdas ganadas es pareada sobre las 17.027 celdas",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "ll4: la fracción de celdas ganadas es pareada sobre las 17.027 celdas",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Acuerdo por soporte: los cinco niveles suman los 3.183.266.247 pares",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Cero superaciones de 35 °C dentro de within en ambos productos",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/README.md",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/TRACEABILITY.md",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/INPUTS.sha256",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/coste_throughput.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/limitaciones.md",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/cribado_limpio/leaderboard.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/cribado_limpio/leaderboard.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/cribado_limpio/sesgo_seleccion_ll4.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/cribado_limpio/sesgo_seleccion_ll4.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/nacional_limpio/metrics_all.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/nacional_limpio/metrics_all.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/nacional_limpio/leaderboard.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/nacional_limpio/leaderboard.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/nacional_limpio/effect_sizes_all.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/nacional_limpio/effect_sizes_all.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/nacional_limpio/tiers_texto_limpio.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/nacional_limpio/tiers_texto_limpio.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/real_limpio/agreement_overall_limpio.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/real_limpio/agreement_by_tier_limpio.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/real_limpio/agreement_by_tier_limpio.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/real_limpio/tail_summary_limpio.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/real_limpio/tail_by_tier_limpio.csv.provenance.json",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/panels/nacional_17027.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/timesfm_benchmark/panels/cribado_estratificado.csv",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 docs/protocol/timesfm_manifest.yaml",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 docs/protocol/timesfm_manifest_addendum_2026-10-02.yaml",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 docs/protocol/timesfm_manifest_addendum_2026-10-12.yaml",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 docs/protocol/timesfm_manifest_addendum_real_2017_2020.yaml",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/paper/paper.qmd",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 reports/paper/references.bib",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 experiments/timesfm/variants.py",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "SHA256 experiments/timesfm/probabilistic.py",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "Porcentaje de celdas fuera del Perú al redondeo",
+      "resultado": "conforme"
+    },
+    {
+      "comprobacion": "24 diapositivas, sin apéndices",
+      "resultado": "conforme"
+    }
+  ],
+  "reduction_rmse_percent": 6.049977422749975,
+  "artifact": {
+    "archivo": "evidence\\artifact_datos.json",
+    "sha256": "cfd7c149e18e242af5c44fc46b7da0275833125bcc4aa2806f83bec288f9d698",
+    "origen": "reports/timesfm_benchmark/artifact/datos.js",
+    "pares_kl": 24876447,
+    "cola_mes": {
+      "cuota_noviembre": {
+        "timesfm": 0.8281197823810412,
+        "palacios": 0.9640622319447459
+      },
+      "tasa_noviembre": {
+        "timesfm": 4.143349,
+        "palacios": 3.72875
+      },
+      "tasa_agosto_octubre": {
+        "timesfm": 0.24615762494129334,
+        "palacios": 0.03108547851506185
+      }
+    },
+    "deriva": {
+      "diferencia_timesfm_menos_palacios": {
+        "slope_per_year": -0.005334,
+        "ci_low": -0.043469,
+        "ci_high": 0.032802,
+        "significant": false,
+        "mean_first_year": 0.064272,
+        "mean_last_year": -0.00742
+      },
+      "anomalia_timesfm": {
+        "slope_per_year": 0.054955,
+        "ci_low": -0.018606,
+        "ci_high": 0.128516,
+        "significant": false,
+        "mean_first_year": 0.314411,
+        "mean_last_year": 0.387626
+      },
+      "anomalia_palacios": {
+        "slope_per_year": 0.060289,
+        "ci_low": 0.014595,
+        "ci_high": 0.105983,
+        "significant": true,
+        "mean_first_year": 0.250139,
+        "mean_last_year": 0.395046
+      }
+    },
+    "mapa_skill_zonas": {
+      "zonas_medidas": 33,
+      "skill_min": 0.2093,
+      "skill_max": 0.5304,
+      "extremos": {
+        "minimo": {
+          "zona": "A (r) A'",
+          "skill": 0.2093,
+          "celdas": 7091
+        },
+        "maximo": {
+          "zona": "E (d) A'",
+          "skill": 0.5304,
+          "celdas": 267
+        }
+      },
+      "clases": [
+        {
+          "desde": 0.2093,
+          "hasta": 0.2896,
+          "tono": "#DCE9F4",
+          "zonas": 4
+        },
+        {
+          "desde": 0.2896,
+          "hasta": 0.3699,
+          "tono": "#9BC2DF",
+          "zonas": 15
+        },
+        {
+          "desde": 0.3699,
+          "hasta": 0.4501,
+          "tono": "#4E8CBE",
+          "zonas": 11
+        },
+        {
+          "desde": 0.4501,
+          "hasta": 0.5304,
+          "tono": "#0E5B8C",
+          "zonas": 3
+        }
+      ],
+      "zonas_peru_sin_medicion": 2530,
+      "nota": "El skill por zona se calcula con las celdas del panel, que incluyen celdas fuera del Perú; el mapa solo dibuja la extensión peruana de cada zona."
+    },
+    "mapa_cola": {
+      "celdas_selva": 909274,
+      "celdas_selva_peru": 276132,
+      "celdas_medidas_selva": 2147,
+      "celdas_con_cola": 151845,
+      "celdas_cola_dentro_peru": 0,
+      "celdas_cola_y_medidas": 0
+    }
+  },
+  "scope": "Verificación de CSV y trazabilidad; no reinferencia ni validación observacional nueva."
+}

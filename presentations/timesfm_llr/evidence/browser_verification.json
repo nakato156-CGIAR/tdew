@@ -1,0 +1,324 @@
+{
+  "slides": [
+    {
+      "title": "Reconstrucción de Td: de la comparación a la elección",
+      "contentBottom": 373.78125,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 1
+    },
+    {
+      "title": "La información de humedad se necesita para aplicaciones hidrológicas y agrícolas",
+      "contentBottom": 588.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAswAAAOeCAMAAA",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 2
+    },
+    {
+      "title": "El registro de Td termina en 2016 y Tmin continúa hasta 2020",
+      "contentBottom": 427.6875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 3
+    },
+    {
+      "title": "De dos enfoques ya evaluados a un foundational model",
+      "contentBottom": 370.828125,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 4
+    },
+    {
+      "title": "LLR aprende relaciones locales sobre anomalías",
+      "contentBottom": 454.09375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 5
+    },
+    {
+      "title": "Se valida ocultando años con Td conocida",
+      "contentBottom": 435.34375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 6
+    },
+    {
+      "title": "TimesFM obtiene el menor RMSE entre los cinco modelos",
+      "contentBottom": 633.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 7
+    },
+    {
+      "title": "La ventaja se repite en casi todas las celdas",
+      "contentBottom": 582.59375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 8
+    },
+    {
+      "title": "TimesFM utiliza un foundational model para reconstruir Td",
+      "contentBottom": 398.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 9
+    },
+    {
+      "title": "En TimesFM, incorporar Tmin reduce el error",
+      "contentBottom": 582.59375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 10
+    },
+    {
+      "title": "La entrada seleccionada combina anomalías de Td y Tmin",
+      "contentBottom": 469.6875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 11
+    },
+    {
+      "title": "La mejora frente a LLR se mantiene en los tres horizontes",
+      "contentBottom": 633.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 12
+    },
+    {
+      "title": "El skill se mantiene positivo en las 33 unidades climáticas medidas",
+      "contentBottom": 633.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA9YAAAWBCAYAAA",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 13
+    },
+    {
+      "title": "La distribución de TimesFM se acerca más a la referencia",
+      "contentBottom": 633.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 14
+    },
+    {
+      "title": "El error aumenta cuando disminuye el soporte observacional",
+      "contentBottom": 633.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 15
+    },
+    {
+      "title": "En 2017–2020 se mide acuerdo entre reconstrucciones",
+      "contentBottom": 302.484375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 16
+    },
+    {
+      "title": "El acuerdo no se degrada a lo largo de los cuatro años",
+      "contentBottom": 582.59375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 17
+    },
+    {
+      "title": "La cola cálida se concentra fuera del dominio con soporte",
+      "contentBottom": 633.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 18
+    },
+    {
+      "title": "La cola cálida aparece donde la red de estaciones no llega",
+      "contentBottom": 627.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABkwAAAbkCAYAAA",
+          "loaded": true
+        },
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABHMAAAYuCAYAAA",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 19
+    },
+    {
+      "title": "En la selva sin soporte, TimesFM presenta una cola más pesada",
+      "contentBottom": 633.1875,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 20
+    },
+    {
+      "title": "La cola de noviembre es común a los dos métodos",
+      "contentBottom": 582.59375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 21
+    },
+    {
+      "title": "El contexto largo aumenta el costo de TimesFM",
+      "contentBottom": 582.59375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [
+        {
+          "src": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZG",
+          "loaded": true
+        }
+      ],
+      "sourceFont": "20px",
+      "slide": 22
+    },
+    {
+      "title": "El menor error histórico convive con límites de uso",
+      "contentBottom": 392.09375,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 23
+    },
+    {
+      "title": "La elección depende del objetivo y las condiciones de uso",
+      "contentBottom": 496.765625,
+      "sourceTop": 661,
+      "overlap": false,
+      "overflow": [],
+      "images": [],
+      "sourceFont": "20px",
+      "slide": 24
+    }
+  ],
+  "browser_errors": [],
+  "external_requests": [],
+  "notes_count": 24,
+  "navigation": "next/prev conforme",
+  "url": "C:\\Users\\christianvelasquez\\Documents\\tdew\\presentations\\timesfm_llr\\_output\\index.html",
+  "viewport": "1280 × 720"
+}

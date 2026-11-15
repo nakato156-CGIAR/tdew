@@ -1,0 +1,182 @@
+[
+  {
+    "slide": "ppt/slides/slide1.xml",
+    "text": [
+      "Datos grillados PISCO y su utilidad para la modelación hidrológica y estudios de cambio climático",
+      "Harold Llauca",
+      "Especialista en Hidrología",
+      "Subdirección de Estudios e Investigaciones Hidrológicas",
+      "hllauca@senamhi.gob.pe"
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide2.xml",
+    "text": [
+      "Antetítulo",
+      "VARIABILIDAD CLIMÁTICOS E HIDROLÓGICA",
+      "03",
+      "Vertientes hidrográficas",
+      "Titicaca ",
+      "0.56%",
+      "2.18%",
+      "Pacífico",
+      "Atlántico",
+      " ",
+      "97.27%",
+      "38",
+      "climas",
+      "SENAMHI (2020)"
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide3.xml",
+    "text": [
+      "Antetítulo",
+      "RED DE OBSERVACIÓN HIDROCLIMÁTICA",
+      "Estaciones automáticas",
+      "Estaciones convencionales"
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide4.xml",
+    "text": [
+      "Antetítulo",
+      "NECESIDAD DE INFORMACIÓN CLIMÁTICA",
+      "Gestión",
+      " del ",
+      "Riesgo",
+      " de ",
+      "Desastres",
+      "Gestión",
+      " de ",
+      "Recursos",
+      " ",
+      "Hídricos",
+      "Ecosistemas",
+      "Hazard: Droughts, Floods, Erosion and landslides (extreme rainfall)",
+      "Water Resources offer",
+      "Water Security",
+      "Ecosystems services",
+      "Water Regulation  (Biomes)",
+      "Experimental basins",
+      "Spatio",
+      "- Temporal and ",
+      "real time",
+      "Spatio",
+      "- Temporal",
+      "Spatio",
+      "- Temporal"
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide5.xml",
+    "text": [
+      "Antetítulo",
+      "ESTIMACIÓN SATELITAL DE LA PRECIPITACIÓN",
+      "¿",
+      "Cuán",
+      " ",
+      "confiables",
+      " son las ",
+      "estimaciones",
+      "?",
+      "¿",
+      "Qué",
+      " ",
+      "implicancias",
+      " ",
+      "tiene",
+      " ",
+      "sobre",
+      " la ",
+      "simulación",
+      " de ",
+      "caudales",
+      "?",
+      "Hou et al. (2014)",
+      "Llauca et al. (2021)"
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide6.xml",
+    "text": [
+      "Antetítulo",
+      "CONJUNTO DE DATOS GRILLADOS ",
+      "PISCO",
+      "P",
+      "eruvian ",
+      "I",
+      "nterpolated",
+      " data ",
+      "of",
+      " ",
+      "S",
+      "ENAMHI’s",
+      " ",
+      "C",
+      "limatological",
+      " and ",
+      "Hydrological",
+      " ",
+      "O",
+      "bservations",
+      "Aybar et al. (2020)",
+      "mezcla",
+      "Subproducto ",
+      "PISCOp",
+      ":",
+      "Version",
+      " 2.1.",
+      "Resolución de 0.1º (~10 km).",
+      "Cobertura: 1981 - 2019"
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide7.xml",
+    "text": [
+      "Antetítulo",
+      "SUBPRODUCTOS PISCO",
+      "Link de acceso: ",
+      "https://drive.google.com/drive/u/1/folders/1qrV_1bqaeuoXt0vCBTahaRGBFDIOt1vR",
+      "1981 - 2019"
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide8.xml",
+    "text": [
+      "Antetítulo",
+      "PISCO PARA LA SIMULACIÓN HIDROLÓGICA NACIONAL",
+      "Link de acceso: ",
+      "https://www.hydroshare.org/resource/f723d6c762ca45b6936dd9489bc44842/",
+      " ",
+      "Llauca et al. (2023)",
+      "P",
+      "E",
+      "Q"
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide9.xml",
+    "text": [
+      "Antetítulo",
+      "CAMBIO CLIMÁTICO Y SENSIBILIDAD HIDRÓLOGICA",
+      "Saavedra et al. (2023)",
+      "Escalamiento de datos climáticos:",
+      "Dinámica (WRF).",
+      "Estadística (",
+      "Bias",
+      " ",
+      "correction",
+      " EQM).",
+      "Aprendizaje profundo (CNN)."
+    ]
+  },
+  {
+    "slide": "ppt/slides/slide10.xml",
+    "text": [
+      "Harold Llauca",
+      "hllauca@senamhi.gob.pe",
+      "¡Gracias por la atención!"
+    ]
+  }
+]

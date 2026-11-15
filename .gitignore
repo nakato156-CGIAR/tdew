@@ -96,7 +96,8 @@ datasets/
 
 # Dask artifacts
 dask-worker-space/
-presentations/
+presentations/*
+!presentations/timesfm_llr/
 
 # Beads / Dolt files (added by bd init)
 .dolt/
