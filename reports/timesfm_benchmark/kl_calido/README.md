@@ -301,10 +301,14 @@ observados más cálidos.
 - Los IC con bloques mes-año son más anchos que los espaciales, porque hay pocos bloques
   temporales (12 por año, 48 por zona). Varios intervalos anuales tocan o incluyen el 0
   con ese esquema.
-- La curva observada de [`figs/densidad_anio.png`](figs/densidad_anio.png), en bins de
-  0,1 °C, tiene forma de serrucho; es probable que se deba a la cuantización de los
-  valores de Td observada. Las tablas usan bins de 0,5 °C o bandas de 4 °C y 2,5 °C, que
-  no dependen de ese detalle.
+- En la versión anterior de [`figs/densidad_anio.png`](figs/densidad_anio.png), en bins
+  de 0,1 °C, la curva observada tenía forma de serrucho. Se había atribuido a la
+  cuantización de Td observada, pero era un error de binning: `TD_obs` se guarda en
+  float32 con dos decimales y un valor sobre un borde de 0,1 °C (19,9 se guarda como
+  19,8999996) caía en el bin de abajo. Se corrigió en tdew-214.20 (issue #9) redondeando
+  el observado a dos decimales al cargarlo; la figura regenerada ya no tiene serrucho.
+  Las tablas usan bins de 0,5 °C o bandas de 4 °C y 2,5 °C, cuyos bordes se representan
+  sin error en float32, y no cambiaron.
 - El análisis describe dónde y cuándo está la diferencia de masa. No atribuye causas: no
   se probó si el efecto viene de la covariable Tmin, de la falta de estaciones en la
   Amazonía, del producto de Td observado en esa región o del método.
