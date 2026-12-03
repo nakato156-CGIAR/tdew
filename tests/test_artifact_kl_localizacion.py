@@ -72,3 +72,20 @@ def test_conteos_de_dos_celdas_contra_predicciones_originales():
             for k, p in enumerate(d['peaks']):
                 assert int(((a.TD_obs >= p['lo']) & (a.TD_obs < p['hi'])).sum()) == c['obs'][k][j]
                 assert int(((a.pred >= p['lo']) & (a.pred < p['hi'])).sum()) == c['pred'][k][j]
+
+
+def test_bin_index_coincide_con_kl_hist_sin_bin_extra():
+    """issue #9: el índice de 0,5 °C es el de kl._hist; 50 y más van al último bin, NaN se rechaza."""
+    import pytest
+
+    from experiments.timesfm import kl
+    from experiments.timesfm.artifact_kl_localizacion import bin_index
+
+    v = np.array([-25.0, -20.0, 19.5, 19.99, 49.5, 49.99, 50.0, 60.0], dtype=np.float32)
+    nb = len(kl._edges(kl.BIN_COARSE)) - 1
+    idx = bin_index(v)
+    assert idx.max() == nb - 1
+    np.testing.assert_array_equal(np.bincount(idx, minlength=nb), kl._hist(v, kl.BIN_COARSE)[0])
+    np.testing.assert_array_equal(idx, [0, 0, 79, 79, 139, 139, 139, 139])
+    with pytest.raises(ValueError, match="NaN"):
+        bin_index(np.array([np.nan]))

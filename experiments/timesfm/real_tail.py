@@ -78,7 +78,12 @@ def _tier_index(tiers: np.ndarray) -> np.ndarray:
 
 
 def _hist_index(values: np.ndarray) -> np.ndarray:
-    k = np.floor((values - HIST_LO) / HIST_STEP).astype(np.int64) + 1
+    # Se deja con floor y no con kl.bin_index (tdew-214.20, issue #9). Aqui no entra TD_obs:
+    # solo predicciones continuas de 2017-2020. La unica salida del histograma es tail_survival,
+    # y la rejilla x usa esta misma aritmetica (k = floor((x - HIST_LO) / HIST_STEP) + 1), que es
+    # monotona; un valor igual a x cae en el bin de x y cuenta en P(Td >= x). Cambiar el indice
+    # solo moveria valores a menos de ~1e-14 de un borde, sin efecto en las fracciones publicadas.
+    k =np.floor((values - HIST_LO) / HIST_STEP).astype(np.int64) + 1
     return np.clip(k, 0, N_BINS + 1)
 
 

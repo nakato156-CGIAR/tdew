@@ -35,10 +35,42 @@ def _synthetic(n_per_cell=400, seed=0):
 def test_bin_index_matches_kl_hist():
     v = np.array([-25.0, -20.0, 0.0, 19.99, 20.0, 23.99, 24.0, 49.95, 50.0, 60.0], dtype=np.float32)
     counts, _ = kl._hist(v, kl.BIN_COARSE)
-    nb = len(counts)
-    assert np.array_equal(np.bincount(kl_calido._bin_index(v), minlength=nb), counts)
+    nb = len(kl._edges(kl.BIN_COARSE)) - 1
+    # Sin bin extra: 50 y 60 van al ultimo bin [49,5, 50) (issue #9).
+    assert len(counts) == nb == 140 and counts[-1] == 3
+    idx = kl_calido._bin_index(v)
+    assert idx.max() == nb - 1
+    assert np.array_equal(np.bincount(idx, minlength=nb), counts)
     lo = kl._edges(kl.BIN_COARSE)[kl_calido.b_bins()]
     assert lo.min() == 20.0 and lo.max() == 23.5 and len(lo) == 8
+
+
+def test_bin_index_fine_bins_and_nan():
+    import pytest
+
+    cents = np.arange(-2000, 5000, dtype=np.int64)
+    idx = kl_calido._bin_index(cents / 100, kl.BIN_FINE)
+    np.testing.assert_array_equal(idx, (cents + 2000) // 10)
+    with pytest.raises(ValueError, match="NaN"):
+        kl_calido._bin_index(np.array([np.nan]))
+
+
+def test_load_pairs_rounds_obs(tmp_path):
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    cents = np.arange(1980, 2010, dtype=np.int64)
+    n = len(cents)
+    fecha = pa.array([pd.Timestamp("2013-01-01")] * n)
+    pq.write_table(pa.table({"ID": np.arange(n), "zone_id": np.zeros(n, dtype=np.int64), "FECHA": fecha,
+                             "TD_obs": (cents / 100).astype(np.float32), "pred_tuned": np.full(n, 20.0),
+                             "pred_clim": np.full(n, 20.0)}), tmp_path / "pal.parquet")
+    pq.write_table(pa.table({"ID": np.arange(n), "FECHA": fecha, "pred": np.full(n, 20.0, dtype=np.float32)}),
+                   tmp_path / "tfm.parquet")
+    frame = kl_calido.load_pairs(tmp_path / "pal.parquet", tmp_path / "tfm.parquet")
+    assert frame["obs"].dtype == np.float64
+    np.testing.assert_array_equal(frame["obs"].to_numpy(), cents / 100)
+    np.testing.assert_array_equal(kl_calido._bin_index(frame["obs"].to_numpy(), kl.BIN_FINE), (cents + 2000) // 10)
 
 
 def test_one_zone_carries_all_the_deficit():

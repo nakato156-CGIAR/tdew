@@ -14,7 +14,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .kl import ALPHA, BIN_COARSE, DEFAULT_PALACIOS, DEFAULT_TFM, HI, LO, _edges, _hist, compute, load_pairs
+from .kl import ALPHA, BIN_COARSE, DEFAULT_PALACIOS, DEFAULT_TFM, _edges, _hist, compute, load_pairs
+from .kl import bin_index as _kl_bin_index
 from .kl_calido import DEFAULT_GEO, DEFAULT_STATIC, cell_table
 from .real_compare import DEFAULT_SUPPORT, DEFAULT_ZONE
 
@@ -41,7 +42,8 @@ def contributions(obs, pred, weight, normalizer):
 
 
 def bin_index(values):
-    return np.floor((np.clip(values, LO, np.nextafter(HI, LO)) - LO) / BIN_COARSE).astype('int64')
+    """Bin de 0,5 °C de ``kl.bin_index`` (sin bin extra; NaN es error)."""
+    return _kl_bin_index(values, BIN_COARSE).astype('int64')
 
 
 def main():

@@ -41,7 +41,7 @@ from experiments.amenazas.desglose import BLOCK_DEG, block_keys
 from tdew_estimation import provenance as prov
 
 from . import paths
-from .kl import ALPHA, BIN_COARSE, HI, LO, _edges, _hist
+from .kl import ALPHA, BIN_COARSE, _edges, _hist, bin_index, round_obs
 from .kl import build_provenance as _kl_provenance
 from .real import refuse_under_res
 from .real_compare import DEFAULT_SUPPORT, DEFAULT_ZONE
@@ -68,9 +68,8 @@ COLORS = {"obs": "#383835", "timesfm": "#2a78d6", "llr": "#eb6834", "clim": "#1b
 
 
 def _bin_index(values: np.ndarray, width: float = BIN_COARSE) -> np.ndarray:
-    """Indice de bin con la misma aritmetica que ``kl._hist`` (bins extremos pliegan lo de fuera)."""
-    clipped = np.clip(values, LO, np.nextafter(HI, LO))
-    return np.floor((clipped - LO) / width).astype(np.int16)
+    """Indice de bin de ``kl.bin_index`` (bins extremos pliegan lo de fuera; NaN es error), en int16."""
+    return bin_index(values, width).astype(np.int16)
 
 
 def b_bins(width: float = BIN_COARSE) -> np.ndarray:
@@ -89,7 +88,8 @@ def sample_ids(palacios: Path, n: int, seed: int = SEED) -> np.ndarray:
 def load_pairs(palacios: Path, tfm: Path, ids: np.ndarray | None = None) -> pd.DataFrame:
     """Pares (ID, FECHA) comunes con el filtro de ``kl.load_pairs`` (obs, LLR y TimesFM presentes).
 
-    Se conservan los tipos de origen para que el histograma nacional reproduzca ``kl.py`` bin a bin.
+    El obs se redondea a dos decimales en float64 como en ``kl.load_pairs`` (issue #9); las
+    predicciones conservan su tipo de origen, asi el histograma nacional reproduce ``kl.py`` bin a bin.
     """
     filters = None if ids is None else [("ID", "in", [int(i) for i in ids])]
     pal = pq.read_table(palacios, columns=["ID", "zone_id", "FECHA", "TD_obs", "pred_tuned", "pred_clim"],
@@ -99,6 +99,7 @@ def load_pairs(palacios: Path, tfm: Path, ids: np.ndarray | None = None) -> pd.D
     logger.info("pares de Palacios %d, de TimesFM %d, comunes %d", len(pal), len(tf), len(frame))
     del pal, tf
     frame = frame.rename(columns={"TD_obs": "obs", **MODELS})
+    frame["obs"] = round_obs(frame["obs"].to_numpy())
     frame = frame.dropna(subset=["obs", "llr", "timesfm"]).reset_index(drop=True)
     logger.info("tras el filtro: %d pares; clim sin valor en %d", len(frame), int(frame["clim"].isna().sum()))
     frame["year"] = frame["FECHA"].dt.year.astype(np.int16)
