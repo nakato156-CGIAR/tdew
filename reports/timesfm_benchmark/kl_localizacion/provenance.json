@@ -1,6 +1,6 @@
 {
-  "bead": "tdew-rey",
-  "generated_at": "2026-12-03T21:10:03.717884+00:00",
+  "bead": "tdew-214.20",
+  "generated_at": "2026-12-03T21:25:44.009724+00:00",
   "scope": "Perú",
   "n": 12085392,
   "cells": 8272,
@@ -26,5 +26,5 @@
   "attribution": "A_gb=(O_gb-Q_gb)/(N+B*alpha)*w_b; w_b=p_b*ln(p_b/q_b)/(p_b-q_b), con límite 1 si p_b=q_b",
   "interpretation": "Aporte firmado al bin de la KL global; no es KL calculada por celda ni error diario",
   "validation": "Histogramas coinciden con kl._hist; cuentas por celda/año suman las globales; aportes suman cada pico; curva completa suma KL 0.5°C de la tabla, mismos pares de Perú",
-  "sha256": "70a8becf85897dcab225d6fff1c9ac2d2b91e96e6ac50caf17e3a589f57db461"
+  "sha256": "83dc617e961de791e3286129da195c45c4fed9f453d1666c062ed3087e74e343"
 }

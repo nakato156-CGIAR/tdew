@@ -144,3 +144,26 @@ def test_zone_and_year_tables_have_block_ci():
         assert ok.any()
         assert (r.delta_B_lo_mes_anio[ok] <= r.delta_B[ok] + 1e-12).all()
         assert (r.delta_B[ok] <= r.delta_B_hi_mes_anio[ok] + 1e-12).all()
+
+
+def test_load_pairs_does_not_round_predictions(tmp_path):
+    """Solo el obs se redondea; TimesFM, LLR y clim conservan su valor y tipo de origen."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    preds = np.array([19.899, 19.8999996])
+    fecha = pa.array([pd.Timestamp("2013-01-01")] * 2)
+    pq.write_table(pa.table({"ID": np.arange(2), "zone_id": np.zeros(2, dtype=np.int64), "FECHA": fecha,
+                             "TD_obs": np.array([19.9, 19.9], dtype=np.float32), "pred_tuned": preds,
+                             "pred_clim": preds.astype(np.float32)}), tmp_path / "pal.parquet")
+    pq.write_table(pa.table({"ID": np.arange(2), "FECHA": fecha, "pred": preds.astype(np.float32)}),
+                   tmp_path / "tfm.parquet")
+    frame = kl_calido.load_pairs(tmp_path / "pal.parquet", tmp_path / "tfm.parquet")
+    np.testing.assert_array_equal(frame["obs"].to_numpy(), [19.9, 19.9])
+    np.testing.assert_array_equal(frame["llr"].to_numpy(), preds)
+    for col in ("timesfm", "clim"):
+        assert frame[col].dtype == np.float32
+        np.testing.assert_array_equal(frame[col].to_numpy(), preds.astype(np.float32))
+    for col in ("timesfm", "llr", "clim"):
+        assert kl_calido._bin_index(frame[col].to_numpy(), kl.BIN_FINE).tolist() == [398, 398]
+    assert kl_calido._bin_index(frame["obs"].to_numpy(), kl.BIN_FINE).tolist() == [399, 399]

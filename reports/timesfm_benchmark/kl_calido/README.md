@@ -307,8 +307,16 @@ observados más cálidos.
   float32 con dos decimales y un valor sobre un borde de 0,1 °C (19,9 se guarda como
   19,8999996) caía en el bin de abajo. Se corrigió en tdew-214.20 (issue #9) redondeando
   el observado a dos decimales al cargarlo; la figura regenerada ya no tiene serrucho.
+  La climatología (`pred_clim`) no se redondea: el 0,31 % de sus valores tiene un solo
+  decimal en float32 y, con bins de 0,1 °C, el 0,12 % queda en el bin de abajo por la
+  misma representación. TimesFM y LLR son continuas, y con bins de 0,5 °C ningún valor
+  de clim cambia de bin.
   Las tablas usan bins de 0,5 °C o bandas de 4 °C y 2,5 °C, cuyos bordes se representan
-  sin error en float32, y no cambiaron.
+  sin error en float32: los conteos, las probabilidades, Δ_B, `share` y la KL quedaron
+  idénticos. Solo `bias_obs_B` y `bias_pred_Bp` cambiaron, en nueve filas de `zona.csv`,
+  `depto.csv`, `mes.csv` y `anio_mes.csv`, en la sexta cifra significativa (menos de
+  1e-5 °C en lo impreso; por ejemplo, 0,503565 pasó a 0,503564 en `mes.csv`), porque el
+  error pred − obs se calcula ahora con el obs redondeado.
 - El análisis describe dónde y cuándo está la diferencia de masa. No atribuye causas: no
   se probó si el efecto viene de la covariable Tmin, de la falta de estaciones en la
   Amazonía, del producto de Td observado en esa región o del método.

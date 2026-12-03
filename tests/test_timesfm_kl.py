@@ -141,7 +141,28 @@ def test_nan_is_rejected_with_clear_error():
 
 
 def test_predictions_are_not_rounded_by_hist():
-    """Las predicciones son continuas: 19,899 queda en el bin de [19,8, 19,9), no se redondea a 19,9."""
+    """TimesFM y Palacios son continuas: 19,899 queda en el bin de [19,8, 19,9), no se redondea a 19,9."""
     counts, _ = kl._hist(np.array([19.899, 19.8999996], dtype=np.float64), kl.BIN_FINE)
     lo = kl._edges(kl.BIN_FINE)[np.flatnonzero(counts)]
     assert lo.tolist() == [19.8]
+
+
+def test_load_pairs_does_not_round_predictions(tmp_path):
+    """Solo el obs se redondea al cargar; una prediccion 19,899 sigue en [19,8, 19,9)."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    fecha = pa.array([pd.Timestamp("2013-01-01")] * 2)
+    pq.write_table(pa.table({"ID": np.arange(2), "FECHA": fecha,
+                             "TD_obs": np.array([19.9, 19.9], dtype=np.float32),
+                             "pred_tuned": np.array([19.899, 19.8999996])}), tmp_path / "pal.parquet")
+    pq.write_table(pa.table({"ID": np.arange(2), "FECHA": fecha,
+                             "pred": np.array([19.899, 19.8999996], dtype=np.float32)}), tmp_path / "tfm.parquet")
+    frame = kl.load_pairs(tmp_path / "pal.parquet", tmp_path / "tfm.parquet")
+    np.testing.assert_array_equal(frame["obs"].to_numpy(), [19.9, 19.9])
+    np.testing.assert_array_equal(frame["palacios"].to_numpy(), [19.899, 19.8999996])
+    np.testing.assert_array_equal(frame["timesfm"].to_numpy(), np.array([19.899, 19.8999996], dtype=np.float32))
+    assert frame["timesfm"].dtype == np.float32
+    for col in ("palacios", "timesfm"):
+        assert kl.bin_index(frame[col].to_numpy(), kl.BIN_FINE).tolist() == [398, 398]
+    assert kl.bin_index(frame["obs"].to_numpy(), kl.BIN_FINE).tolist() == [399, 399]

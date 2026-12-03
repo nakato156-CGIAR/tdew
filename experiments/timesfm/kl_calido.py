@@ -90,6 +90,7 @@ def load_pairs(palacios: Path, tfm: Path, ids: np.ndarray | None = None) -> pd.D
 
     El obs se redondea a dos decimales en float64 como en ``kl.load_pairs`` (issue #9); las
     predicciones conservan su tipo de origen, asi el histograma nacional reproduce ``kl.py`` bin a bin.
+    ``clim`` tampoco se redondea, aunque el 0,31 % de sus valores tiene un decimal en float32 (ver ``kl``).
     """
     filters = None if ids is None else [("ID", "in", [int(i) for i in ids])]
     pal = pq.read_table(palacios, columns=["ID", "zone_id", "FECHA", "TD_obs", "pred_tuned", "pred_clim"],

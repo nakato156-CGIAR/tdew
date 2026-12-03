@@ -13,7 +13,10 @@ Los valores fuera de rango caen en los bins extremos y se cuentan aparte.
 TD_obs viene en float32 con dos decimales: 19,9 se guarda como 19,8999996 y caia en el
 bin de abajo. ``load_pairs`` lo devuelve redondeado a dos decimales en float64 y
 ``bin_index`` ubica cada valor por busqueda en los bordes redondeados, sin la division
-``(x - LO) / ancho`` (tdew-214.20, issue #9). Las predicciones son continuas y no se redondean.
+``(x - LO) / ancho`` (tdew-214.20, issue #9). Las predicciones no se redondean: TimesFM y
+Palacios son continuas. ``pred_clim`` (solo en ``kl_calido``) no lo es del todo: el 0,31 % de
+sus valores tiene un solo decimal en float32 y, con bins de 0,1 C, el ~0,12 % queda en el bin
+de abajo por la misma representacion. Se deja asi; no afecta a TimesFM, a Palacios ni a 0,5 C.
 """
 
 from __future__ import annotations

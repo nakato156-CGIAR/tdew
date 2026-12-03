@@ -6,10 +6,12 @@ bin global. Es un aporte firmado al pico global, no la KL calculada por celda.
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Sequence
 
 import numpy as np
 import pandas as pd
@@ -20,6 +22,7 @@ from .kl_calido import DEFAULT_GEO, DEFAULT_STATIC, cell_table
 from .real_compare import DEFAULT_SUPPORT, DEFAULT_ZONE
 
 OUT = Path('reports/timesfm_benchmark/kl_localizacion')
+BEAD_ID = 'tdew-rey'
 
 
 def bin_weights(obs_counts, pred_counts, alpha=ALPHA):
@@ -46,7 +49,10 @@ def bin_index(values):
     return _kl_bin_index(values, BIN_COARSE).astype('int64')
 
 
-def main():
+def main(argv: Sequence[str] | None = None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--bead-id', default=BEAD_ID)
+    args = parser.parse_args(argv)
     frame = load_pairs(DEFAULT_PALACIOS, DEFAULT_TFM)
     cells = cell_table(np.sort(frame.ID.unique()), DEFAULT_ZONE, DEFAULT_SUPPORT, DEFAULT_STATIC, DEFAULT_GEO)
     cells = cells[cells.depto != 'fuera_peru'].sort_values('ID').reset_index(drop=True)
@@ -121,7 +127,7 @@ def main():
     pd.DataFrame(records).to_csv(OUT / 'celda_anio_bin.csv', index=False)
     groups.to_csv(OUT / 'kl_by_group_peru.csv', index=False)
     pd.DataFrame({'bin_lo':edges[:-1], 'bin_hi':edges[1:], 'obs':h_obs, 'timesfm':h_pred, 'aporte_kl':terms}).to_csv(OUT / 'hist_peru.csv', index=False)
-    meta = {'bead': 'tdew-rey', 'generated_at': datetime.now(timezone.utc).isoformat(),
+    meta = {'bead': args.bead_id, 'generated_at': datetime.now(timezone.utc).isoformat(),
             'scope': 'Perú', 'n': len(frame), 'cells': len(cells), 'width': BIN_COARSE, 'alpha': ALPHA,
             'normalizer': z, 'n_bins': nb, 'selected_bins': selected,
             'sources': [str(DEFAULT_PALACIOS), str(DEFAULT_TFM), str(DEFAULT_ZONE), str(DEFAULT_GEO)],
