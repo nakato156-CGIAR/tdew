@@ -7,7 +7,7 @@ import pytest
 import pyarrow.parquet as pq
 
 from experiments.timesfm.artifact_kl_zonas import distribution_summary
-from experiments.timesfm.kl import DEFAULT_PALACIOS, DEFAULT_TFM, _hist
+from experiments.timesfm.kl import DEFAULT_PALACIOS, DEFAULT_TFM, _hist, round_obs
 
 PATH=Path('reports/timesfm_benchmark/artifact/datos_kl_zonas.js')
 
@@ -58,7 +58,7 @@ def test_dos_celdas_contra_predicciones_originales():
         a=pairs[pairs.ID==c['id']]
         for j in [None,0,1,2,3]:
             b=a if j is None else a[a.FECHA.dt.year==d['years'][j]]
-            o=b.TD_obs.to_numpy();q=b.pred.to_numpy()
+            o=round_obs(b.TD_obs.to_numpy());q=b.pred.to_numpy()  # obs a dos decimales, issue #9
             expected=distribution_summary(_hist(o,.5)[0],_hist(q,.5)[0],len(b),o.astype('float64').sum(),q.astype('float64').sum())
             actual=c['total'] if j is None else c['annual'][j]
             assert actual['n']==len(b)

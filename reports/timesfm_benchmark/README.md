@@ -609,16 +609,24 @@ Jensen-Shannon; ningún valor cae fuera del rango.
 
 | grupo | KL(obs ‖ TimesFM) | KL(obs ‖ `tuned`) | cociente |
 |---|---|---|---|
-| todo, intervalos de 0,1 °C | 0,0073 | 0,0110 | 0,67 |
+| todo, intervalos de 0,1 °C | 0,0050 | 0,0087 | 0,57 |
 | todo, intervalos de 0,5 °C | 0,0050 | 0,0088 | 0,57 |
-| `within` | 0,0090 | 0,0159 | 0,56 |
-| `unsupported` | 0,0215 | 0,0272 | 0,79 |
-| enero | 0,0983 | 0,2131 | 0,46 |
+| `within` | 0,0065 | 0,0135 | 0,48 |
+| `unsupported` | 0,0192 | 0,0250 | 0,77 |
+| enero | 0,0964 | 0,2113 | 0,46 |
 
 TimesFM tiene menor divergencia en los cinco niveles de soporte, en los doce meses y en
 las dos clases de zona. Enero concentra la mayor divergencia de los dos métodos y es el
 mes de mayor sesgo de `tuned` (sección «Sesgo mensual»). Los histogramas son agrupados
 sobre todas las celdas-día, así que mezclan climas distintos en una sola distribución.
+
+Las filas de 0,1 °C (las de `within`, `unsupported` y enero también lo son) se
+recalcularon en tdew-214.20 (issue #9). `TD_obs` se guarda en float32 con dos
+decimales, y un valor sobre un borde de 0,1 °C (19,9 se guarda como 19,8999996) caía en
+el intervalo de abajo; el 4,0 % de las observaciones estaba mal ubicado. Con el
+observado redondeado a dos decimales al cargarlo, KL(obs ‖ método) a 0,1 °C bajó de
+0,0073 a 0,0050 en TimesFM y de 0,0110 a 0,0087 en `tuned`. Las cifras de 0,5 °C no
+cambiaron, porque esos bordes se representan sin error en float32.
 
 ### Producto 2017–2020
 

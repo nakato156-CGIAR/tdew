@@ -9,6 +9,14 @@ la distribucion correcta pero los dias en desorden tendria KL cercana a 0.
 Se reportan KL(obs || metodo), KL(metodo || obs) y la divergencia de Jensen-Shannon,
 en nats, con suavizado aditivo de Jeffreys (0,5 por bin) igual para los tres histogramas.
 Los valores fuera de rango caen en los bins extremos y se cuentan aparte.
+
+TD_obs viene en float32 con dos decimales: 19,9 se guarda como 19,8999996 y caia en el
+bin de abajo. ``load_pairs`` lo devuelve redondeado a dos decimales en float64 y
+``bin_index`` ubica cada valor por busqueda en los bordes redondeados, sin la division
+``(x - LO) / ancho`` (tdew-214.20, issue #9). Las predicciones no se redondean: TimesFM y
+Palacios son continuas. ``pred_clim`` (solo en ``kl_calido``) no lo es del todo: el 0,31 % de
+sus valores tiene un solo decimal en float32 y, con bins de 0,1 C, el ~0,12 % queda en el bin
+de abajo por la misma representacion. Se deja asi; no afecta a TimesFM, a Palacios ni a 0,5 C.
 """
 
 from __future__ import annotations
@@ -48,12 +56,27 @@ def _edges(width: float) -> np.ndarray:
     return np.round(np.arange(LO, HI + width / 2, width), 6)
 
 
-def _hist(values: np.ndarray, width: float) -> tuple[np.ndarray, int]:
-    """Cuentas por bin; lo que cae fuera de [LO, HI] va al bin extremo y se devuelve su numero."""
+def bin_index(values: np.ndarray, width: float) -> np.ndarray:
+    """Indice de bin en [0, nbins - 1] para los bordes de ``_edges(width)``.
+
+    Bin k = [edges[k], edges[k+1]). Lo que queda por debajo de LO va al bin 0 y lo que
+    llega a HI o lo supera, al ultimo; no hay bin extra. NaN es un error: el llamador
+    decide como filtrarlo.
+    """
+    x = np.asarray(values, dtype="float64")
+    if np.isnan(x).any():
+        raise ValueError(f"bin_index: {int(np.isnan(x).sum())} valores NaN; filtrarlos antes de agrupar en bins")
     edges = _edges(width)
-    out = int(((values < LO) | (values >= HI)).sum())
-    clipped = np.clip(values, LO, np.nextafter(HI, LO))
-    return np.bincount(np.floor((clipped - LO) / width).astype(np.int64), minlength=len(edges) - 1), out
+    idx = np.searchsorted(edges, x, side="right") - 1
+    return np.clip(idx, 0, len(edges) - 2)
+
+
+def _hist(values: np.ndarray, width: float) -> tuple[np.ndarray, int]:
+    """Cuentas por bin; lo que cae fuera de [LO, HI) va al bin extremo y se devuelve su numero."""
+    idx = bin_index(values, width)
+    x = np.asarray(values, dtype="float64")
+    out = int(((x < LO) | (x >= HI)).sum())
+    return np.bincount(idx, minlength=len(_edges(width)) - 1), out
 
 
 def divergences(obs_counts: np.ndarray, method_counts: np.ndarray, alpha: float = ALPHA) -> dict:
@@ -67,6 +90,11 @@ def divergences(obs_counts: np.ndarray, method_counts: np.ndarray, alpha: float 
     return {"kl_obs_method": kl_pq, "kl_method_obs": kl_qp, "jsd": jsd}
 
 
+def round_obs(obs: np.ndarray) -> np.ndarray:
+    """TD_obs (float32, dos decimales) al decimal nominal en float64: 19,8999996 -> 19,9."""
+    return np.round(np.asarray(obs).astype("float64"), 2)
+
+
 def load_pairs(palacios: Path, tfm: Path) -> pd.DataFrame:
     pal = pq.ParquetFile(palacios).read(columns=["ID", "FECHA", "TD_obs", "pred_tuned"]).to_pandas()
     tf = pq.ParquetFile(tfm).read(columns=["ID", "FECHA", "pred"]).to_pandas()
@@ -74,6 +102,7 @@ def load_pairs(palacios: Path, tfm: Path) -> pd.DataFrame:
     logger.info("pares de Palacios %d, de TimesFM %d, comunes %d (descartados de TimesFM: %d)",
                 len(pal), len(tf), len(frame), len(tf) - len(frame))
     frame = frame.rename(columns={"pred_tuned": "palacios", "pred": "timesfm", "TD_obs": "obs"})
+    frame["obs"] = round_obs(frame["obs"].to_numpy())
     return frame.dropna(subset=["obs", "palacios", "timesfm"]).reset_index(drop=True)
 
 

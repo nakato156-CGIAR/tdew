@@ -1,11 +1,11 @@
 {
   "autoregressive": false,
-  "bead_id": "tdew-214.13",
+  "bead_id": "tdew-214.20",
   "climatology_role": "target_anomaly_base",
   "climatology_used": true,
   "dataset_hash": null,
-  "generated_at": "2026-10-09T14:59:52+00:00",
-  "git_commit": "7e63f323ced5503bb092384acf4f5f8197d5821f",
+  "generated_at": "2026-12-03T21:09:37+00:00",
+  "git_commit": "b110aaab4e1141a447c59730f64255fae77f1151",
   "inputs": [
     "TMIN_anom"
   ],
@@ -21,7 +21,7 @@
   "panel_cell_count": 17027,
   "panel_file": "/home/cvelasquez/tdew_timesfm/preds_nacional/ll4__tmin_anom_full.parquet",
   "panel_id": "nacional_17027_limpio",
-  "run_id": "2818f308d3b1445283c5e8e68cca68e6",
+  "run_id": "d185f1dc77994816b42cea3ce647d0d4",
   "seeds": [],
   "split_id": "ll4",
   "target_type": "td_anomaly",
