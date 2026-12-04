@@ -346,13 +346,13 @@ footer{padding:34px 0 52px;color:var(--ink-faint);font-size:12.5px;line-height:1
 <section id="divergencia">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow section-index">07 · Divergencia KL</p>
-      <div class="section-copy"><h2>¿Se parece la distribución de Td a la observada?</h2><p>Se comparan las distribuciones de Td observada y estimada en las mismas celdas del Perú durante 2013–2016. Cuanto más cerca de cero está KL, más parecidas son las distribuciones. Las curvas y la localización de los picos que sigue utilizan esta misma muestra peruana.</p></div>
+      <p class="eyebrow section-index">07 · Divergencia de Kullback–Leibler (KL)</p>
+      <div class="section-copy"><h2>¿Se parece la distribución de temperatura de rocío a la observada?</h2><p>Se comparan las distribuciones de temperatura de rocío observada y estimada en las mismas celdas del Perú durante 2013–2016. Cuanto menor es la divergencia, más parecidas son las distribuciones. Las cifras destacadas y la tabla usan intervalos de 0,1 °C. Las curvas y la localización de los picos usan intervalos de 0,5 °C.</p></div>
     </div>
     <div class="readout" id="kl-readout"></div>
     <div class="chart-shell">
       <figure class="fig">
-        <figcaption><span class="fig-titulo">Distribución de Td en el backtest</span><span class="fig-sub">Fracción de los pares en cada intervalo de 0.5 °C. La línea oscura es la observación.</span></figcaption>
+        <figcaption><span class="fig-titulo">Distribución de temperatura de rocío en Perú</span><span class="fig-sub">Fracción de los pares en cada intervalo de 0,5 °C. La línea oscura es la observación.</span></figcaption>
         <svg id="fig-kl-dens" viewBox="0 0 760 300" role="img" aria-label="Densidad de Td observado, de Palacios y de TimesFM"></svg>
         <div class="leyenda-linea" id="leyenda-kl"></div>
       </figure>
@@ -361,7 +361,7 @@ footer{padding:34px 0 52px;color:var(--ink-faint);font-size:12.5px;line-height:1
         <svg id="fig-kl-aporte" viewBox="0 0 760 270" role="img" aria-label="Aporte de cada intervalo de Td a la divergencia KL"></svg>
       </figure>
       <figure class="fig">
-        <figcaption><span class="fig-titulo">KL según el soporte observacional y la zona</span><span class="fig-sub">En nats, con bins de 0.1 °C. El mejor de cada fila va marcado. El cociente es TimesFM ÷ Palacios.</span></figcaption>
+        <figcaption><span class="fig-titulo">KL según el soporte observacional y la zona</span><span class="fig-sub">En nats, con intervalos de 0,1 °C. Se marca el menor valor de cada fila. El cociente es TimesFM ÷ Palacios.</span></figcaption>
         <div class="tabla-caja"><table id="t-kl-grupo"></table></div>
       </figure>
     </div>
@@ -1359,7 +1359,7 @@ footer{padding:34px 0 52px;color:var(--ink-faint);font-size:12.5px;line-height:1
     const mx = (m) => { const a = B["aporte_" + m]; const i = a.indexOf(Math.max(...a)); return `${B.lo[i]} a ${B.hi[i]} °C`; };
     el("hallazgo-kl").innerHTML = `<strong>En las celdas peruanas evaluadas, KL(obs ‖ TimesFM) es ${g4(kt)} nats y KL(obs ‖ Palacios), ${g4(kp)}.</strong> En la curva de aportes de TimesFM, el pico positivo más alto está entre ${mx("timesfm")}; el aporte más negativo, entre ${moda("timesfm")} °C. La sección siguiente localiza esas separaciones entre distribuciones y las descompone por año.`;
 
-    el("nota-kl").innerHTML = `Se cuentan los pares celda–día dentro del Perú con observación y con predicción de los dos métodos (${miles(K.n)}) en un histograma de Td. Las curvas y la localización usan intervalos de 0.5 °C; las cifras de la tabla usan intervalos de 0.1 °C. A cada intervalo se le suma ${K.alpha} para evitar logaritmos de cero, igual en los tres histogramas. KL(obs ‖ método) es la suma sobre intervalos de p·ln(p/q), con p la fracción observada y q la del método, en nats.
+    el("nota-kl").innerHTML = `Se usan los ${miles(K.n)} pares celda–día con observación y predicción de ambos métodos. Antes de armar los histogramas se recuperan las centésimas de las observaciones. Las predicciones se usan con su precisión original. Cada intervalo incluye su borde izquierdo. A cada conteo se le suma ${K.alpha} antes de calcular las fracciones para evitar logaritmos de cero. KL(obs ‖ método) suma p·ln(p/q) sobre los intervalos, con p la fracción observada y q la del método, y se expresa en nats.
       <br><br>Lo que no dice: es una medida de la distribución marginal. Un método que reproduce la distribución pero coloca los valores en días equivocados tendría KL cercana a cero. Por eso se lee junto al RMSE de la sección 01, no en su lugar.
       <br><br>KL no es simétrica. La tabla usa KL(obs ‖ método); los CSV incluyen además KL(método ‖ obs) y la divergencia de Jensen-Shannon, y dan el mismo orden de métodos. Con ${miles(K.n)} pares y unos 700 intervalos de 0.1 °C, el sesgo por muestra finita es del orden de 1e-5 nats, mucho menor que las diferencias reportadas. Palacios es la corrida limpia (selección de recetas solo con años de entrenamiento).`;
   })();

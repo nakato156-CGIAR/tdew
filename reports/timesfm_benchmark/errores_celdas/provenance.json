@@ -1,6 +1,6 @@
 {
   "bead": "tdew-06n",
-  "generated_at": "2026-12-03T21:12:12.374961+00:00",
+  "generated_at": "2026-12-04T14:08:06.040771+00:00",
   "sources": [
     "/media/ppalacios/Data1/henry_simcast_peru_full/results_tuning/tuning/backtest_clean/ll4/predictions.parquet",
     "/home/cvelasquez/tdew_timesfm/preds_nacional/ll4__tmin_anom_full.parquet",
@@ -25,5 +25,5 @@
   "n": 12085392,
   "cells": 8272,
   "checks": "Unicidad ID/FECHA; paridad de conteos, eventos y suma de errores cuadrados entre datos diarios y agregados",
-  "artifact_sha256": "c2fab4c265df6e84c3b88d22da1de70c58af635e62f644bdb817274e5d49f9f3"
+  "artifact_sha256": "efd8ee73c8778dd63b691a10c47514863a305522b8271ee0b547628158b8b047"
 }

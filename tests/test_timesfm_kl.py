@@ -88,6 +88,12 @@ def test_load_pairs_rounds_obs_to_two_decimals_in_float64(tmp_path):
     np.testing.assert_array_equal(frame["obs"].to_numpy(), cents / 100)
 
 
+def test_obs_precision_round_trip_distinguishes_centimes_from_thousandths():
+    obs = np.array([-14.75, 19.9, 19.899, 46.47], dtype=np.float32)
+    round_trip = kl.round_obs(obs).astype(obs.dtype)
+    np.testing.assert_array_equal(round_trip == obs, [True, True, False, True])
+
+
 def test_float32_obs_on_edges_land_in_their_bin(tmp_path):
     """TD_obs llega en float32 con dos decimales; 19,9 se guarda como 19,8999996 y caia un bin abajo."""
     cents = _two_decimal_grid()
